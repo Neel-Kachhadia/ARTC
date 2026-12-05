@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Contain incoming overload",
+    "subtitle": "Current implementation; conceptual topology",
+    "output": ".archify/architecture-artc-complete-20261004-185559/overload.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "repository": {
+      "url": "https://github.com/Neel-Kachhadia/ARTC",
+      "provider": "github",
+      "revision": "e883eb666b822cf8d48431dd29e30205979f6b1c"
+    },
+    "legend": {
+      "entries": {
+        "backend": {
+          "label": "Request / backend"
+        },
+        "security": {
+          "label": "Admission / safety"
+        },
+        "database": {
+          "label": "Control state"
+        },
+        "messagebus": {
+          "label": "Evidence"
+        },
+        "external": {
+          "label": "Client / lab"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "traffic",
+      "type": "external",
+      "label": "5000 RPS example",
+      "sublabel": "CONCEPTUAL; capacity lower",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/bench/loadgen_main.cc",
+          "line": 1
+        }
+      ],
+      "pos": [
+        60,
+        100
+      ]
+    },
+    {
+      "id": "budget",
+      "type": "security",
+      "label": "Deadline feasibility",
+      "sublabel": "Reject already doomed work",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/control/phase2.cc",
+          "line": 261
+        }
+      ],
+      "pos": [
+        400,
+        100
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "security",
+      "label": "Adaptive admission",
+      "sublabel": "Fail fast at live route limit",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/control/phase2.cc",
+          "line": 229
+        }
+      ],
+      "pos": [
+        740,
+        100
+      ]
+    },
+    {
+      "id": "bounded",
+      "type": "backend",
+      "label": "Bounded backend calls",
+      "sublabel": "One permit; attempt caps",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1574
+        }
+      ],
+      "pos": [
+        740,
+        280
+      ]
+    },
+    {
+      "id": "good",
+      "type": "backend",
+      "label": "Useful completions",
+      "sublabel": "Successful before budget",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/control/phase2.cc",
+          "line": 564
+        }
+      ],
+      "pos": [
+        400,
+        280
+      ]
+    },
+    {
+      "id": "reject",
+      "type": "security",
+      "label": "Controlled shedding",
+      "sublabel": "No attempt for pre-reject",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 2093
+        }
+      ],
+      "pos": [
+        60,
+        280
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "traffic-to-budget",
+      "from": "traffic",
+      "to": "budget",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "budget-to-gate",
+      "from": "budget",
+      "to": "gate",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "gate-to-bounded",
+      "from": "gate",
+      "to": "bounded",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "bounded-to-good",
+      "from": "bounded",
+      "to": "good",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "budget-to-reject",
+      "from": "budget",
+      "to": "reject",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "gate-to-reject",
+      "from": "gate",
+      "to": "reject",
+      "label": "",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Trace this diagram",
+      "items": [
+        "Click a component for frozen source references.",
+        "See the corresponding guide section for decisions, tests and evidence."
+      ]
+    }
+  ]
+}

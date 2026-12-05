@@ -1,0 +1,1554 @@
+{
+  "revision": "e883eb666b822cf8d48431dd29e30205979f6b1c",
+  "scope": "All git-tracked repository files, recursively; ignored build/dependency/run outputs excluded",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "bytes": 84,
+      "lines": 5,
+      "sha256": "ae5f87b0483fdbcaeb1930ee6a9b0116a6cc028dc6ca068ccab5dea11a1811bb"
+    },
+    {
+      "path": ".github/workflows/validation.yml",
+      "bytes": 1458,
+      "lines": 43,
+      "sha256": "6a064e0aca74737a5621981af3ac00f5e6f3efad3937d664dee893c97065626f"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 710,
+      "lines": 56,
+      "sha256": "cef1a70693f542f88c09519305910d8b573c48cde0a4c580f294a02d2e875f29"
+    },
+    {
+      "path": ".graphifyignore",
+      "bytes": 355,
+      "lines": 30,
+      "sha256": "ed581f0dcfd4e0d9338330cd0a52cc9ac6ded1df71550057da490f332de2d9ff"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 7701,
+      "lines": 191,
+      "sha256": "5dbe4b53dc153b2c8c33a63695ba8251566d5595354f44152324e8df8b408f76"
+    },
+    {
+      "path": "CMakePresets.json",
+      "bytes": 1857,
+      "lines": 23,
+      "sha256": "53ae5e3487e63cbdab93c342a1d4cba0527cbebfc94649eeeb54851222845cf2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 17598,
+      "lines": 190,
+      "sha256": "962ec1aef1e8b2c8bcfa85e7471cc09f179c1200d894d9766a539d918d1534aa"
+    },
+    {
+      "path": "artifacts/evidence/phase4/attempts/cancellation-aware-backend-summary.txt",
+      "bytes": 135,
+      "lines": 1,
+      "sha256": "0fccb932a22fb8d81f678bf0a0da272a7cb6ffa860afd27a98b7a6551e950330"
+    },
+    {
+      "path": "artifacts/evidence/phase4/attempts/cancellation-aware-router-summary.txt",
+      "bytes": 2944,
+      "lines": 56,
+      "sha256": "71e63ddea0699ec9cd3de30994e24a7a4cd6d6f9f0bff4356c54aae6f4307950"
+    },
+    {
+      "path": "artifacts/evidence/phase4/attempts/cancellation-ignoring-backend-summary.txt",
+      "bytes": 139,
+      "lines": 1,
+      "sha256": "62e5f0abc74e084e895f42ad287b8011ba45d090f1ca210fdf44f7dae027a3bb"
+    },
+    {
+      "path": "artifacts/evidence/phase4/attempts/cancellation-ignoring-router-summary.txt",
+      "bytes": 2944,
+      "lines": 56,
+      "sha256": "bd2ad4a2c1462234852f32777a3550508ba3fb567efb14325f55a3e17ef30ee5"
+    },
+    {
+      "path": "artifacts/evidence/phase4/attempts/retry-storm-router-summary.txt",
+      "bytes": 2920,
+      "lines": 56,
+      "sha256": "e8842e081142760e0c4fd16607e0b00a305f3aeaf09c7b88e3aa66d70d1b1d9a"
+    },
+    {
+      "path": "artifacts/evidence/phase4/benchmarks/environment.txt",
+      "bytes": 1453,
+      "lines": 26,
+      "sha256": "b8d79cae9293058586328bcf7b8581e865f8dd12ed189fd5f879269bb0ae5e6e"
+    },
+    {
+      "path": "artifacts/evidence/phase4/benchmarks/healthy-routing-overhead-manifests/direct-a1.json",
+      "bytes": 3342,
+      "lines": 49,
+      "sha256": "dad6e94243f4d29f037e95f575dc2f4892989d20d3c997e7a44fddc25b99bf1d"
+    },
+    {
+      "path": "artifacts/evidence/phase4/benchmarks/healthy-routing-overhead-manifests/phase1-least-inflight.json",
+      "bytes": 3810,
+      "lines": 61,
+      "sha256": "3bf150bbd5f3bf03880b328abadbbd35d54794e36828e7afa31b17d44c0cd739"
+    },
+    {
+      "path": "artifacts/evidence/phase4/benchmarks/healthy-routing-overhead-manifests/phase2-adaptive.json",
+      "bytes": 3802,
+      "lines": 61,
+      "sha256": "75e4487d04d2b8bf07625c0e31638ab974a106e1f8edfea737c9b00892f4864c"
+    },
+    {
+      "path": "artifacts/evidence/phase4/benchmarks/healthy-routing-overhead-manifests/round-robin.json",
+      "bytes": 3793,
+      "lines": 61,
+      "sha256": "065e9b93f77e9a948c245bfc81d3f9ba35545abfb94a58edc997127bef791dc2"
+    },
+    {
+      "path": "artifacts/evidence/phase4/benchmarks/healthy-routing-overhead-single-trial.csv",
+      "bytes": 967,
+      "lines": 5,
+      "sha256": "344202c71aef2c35370ffce50f306de3efe5438483d857ab328abe23cb7ea929"
+    },
+    {
+      "path": "artifacts/evidence/phase4/benchmarks/policy-manifests/adaptive_concurrency_only.json",
+      "bytes": 3800,
+      "lines": 61,
+      "sha256": "12c11bcb5f9d620acd1229b9aaf05ae836a450406b705705051393d54604b2e8"
+    },
+    {
+      "path": "artifacts/evidence/phase4/benchmarks/policy-manifests/artc_adaptive.json",
+      "bytes": 3779,
+      "lines": 61,
+      "sha256": "fcb1ca9fe338b442d8b4c89de0267a1fbcf5921335bddd489a2959cdab3bba74"
+    },
+    {
+      "path": "artifacts/evidence/phase4/benchmarks/policy-manifests/artc_adaptive_no_deadline.json",
+      "bytes": 3804,
+      "lines": 61,
+      "sha256": "563753aec969ba4f94f1fd10d868e0974ecf516f15125cfe64d2f2cf2cc4d94b"
+    },
+    {
+      "path": "artifacts/evidence/phase4/benchmarks/policy-manifests/artc_selector_only.json",
+      "bytes": 3788,
+      "lines": 61,
+      "sha256": "59deac81bf7114b8adc87765a20986af71c13a3f561dc37be2e93450fbc49764"
+    },
+    {
+      "path": "artifacts/evidence/phase4/benchmarks/policy-manifests/direct-a1.json",
+      "bytes": 3342,
+      "lines": 49,
+      "sha256": "dad6e94243f4d29f037e95f575dc2f4892989d20d3c997e7a44fddc25b99bf1d"
+    },
+    {
+      "path": "artifacts/evidence/phase4/benchmarks/policy-manifests/ewma_latency.json",
+      "bytes": 3770,
+      "lines": 61,
+      "sha256": "67dd6811952ab24cbcf02daa59b63b5961bdd05ecc33bf1d9600973ea1447f52"
+    },
+    {
+      "path": "artifacts/evidence/phase4/benchmarks/policy-manifests/least_inflight.json",
+      "bytes": 3772,
+      "lines": 61,
+      "sha256": "2c7735d28567fab3092042d294e3c864320b30347d3bcfac1e5c30abd4d58419"
+    },
+    {
+      "path": "artifacts/evidence/phase4/benchmarks/policy-manifests/p2c_latency_inflight.json",
+      "bytes": 3790,
+      "lines": 61,
+      "sha256": "69629ae45de3a549d84cb54e2f6dee0f86d141297e57b58848142648f99340ce"
+    },
+    {
+      "path": "artifacts/evidence/phase4/benchmarks/policy-manifests/round_robin.json",
+      "bytes": 3771,
+      "lines": 61,
+      "sha256": "c03c4cbbf7dac26757c26767f36d836146b2935c61b19e9459a525ad86597603"
+    },
+    {
+      "path": "artifacts/evidence/phase4/benchmarks/policy-matrix-single-trial.csv",
+      "bytes": 1991,
+      "lines": 10,
+      "sha256": "2cd381f2b4ce0f4bcc3a74cbcd4466a999bb179c27c071662cbcbee490197279"
+    },
+    {
+      "path": "artifacts/evidence/phase4/chaos/campaign-r10.json",
+      "bytes": 1125,
+      "lines": 45,
+      "sha256": "821c34b02103f8b1b82a6aa65c41e1e3f243076b45db5aaa8fd138bae7e0db5d"
+    },
+    {
+      "path": "artifacts/evidence/phase4/chaos/campaign-r11.json",
+      "bytes": 1256,
+      "lines": 54,
+      "sha256": "5544e3dd2c1f026c0d004c89b9374b04a951d4af974fba86c2192860ac300721"
+    },
+    {
+      "path": "artifacts/evidence/phase4/chaos/campaign-r2.json",
+      "bytes": 5581,
+      "lines": 240,
+      "sha256": "ef1a2006d48908e4536cb90b99cab92d80700498539c6b4462bbab521e1b3eca"
+    },
+    {
+      "path": "artifacts/evidence/phase4/chaos/campaign-r4.json",
+      "bytes": 3338,
+      "lines": 145,
+      "sha256": "af8828810ebb8689458df597b522689e78c4711ce02b01b80c86a7c25189a096"
+    },
+    {
+      "path": "artifacts/evidence/phase4/chaos/campaign-r9.json",
+      "bytes": 878,
+      "lines": 39,
+      "sha256": "cb6c689d276c6cdefa625f5360ef0c7b20bca848c7f6c4b9f4a33658bea5e988"
+    },
+    {
+      "path": "artifacts/evidence/phase4/chaos/events-r10.csv",
+      "bytes": 612,
+      "lines": 2,
+      "sha256": "7658824240cc0ea33fb0b1ef8c640914d7c89e781e620922036aaed3d686b743"
+    },
+    {
+      "path": "artifacts/evidence/phase4/chaos/events-r11.csv",
+      "bytes": 696,
+      "lines": 3,
+      "sha256": "58f9b920753b502e2c8d725080981676807ba3c71337d7bfec81e13106911f80"
+    },
+    {
+      "path": "artifacts/evidence/phase4/chaos/events-r2.csv",
+      "bytes": 2773,
+      "lines": 16,
+      "sha256": "5374c6d9d0311b1f6a6e3601ec4844fd18a369c83d4a6bfa87fd1b1248d7ecaa"
+    },
+    {
+      "path": "artifacts/evidence/phase4/chaos/events-r4.csv",
+      "bytes": 1657,
+      "lines": 9,
+      "sha256": "d2497a6c6da41561e911007153374eb94e40d88487bbad266accddedc3ab1a77"
+    },
+    {
+      "path": "artifacts/evidence/phase4/chaos/events-r9.csv",
+      "bytes": 333,
+      "lines": 2,
+      "sha256": "f79e96d3ad1e09d1552ebc4d58f24b39a257ad338ecc8873aa567c2ec4d7ed22"
+    },
+    {
+      "path": "artifacts/evidence/phase4/chaos/result-r10.txt",
+      "bytes": 82,
+      "lines": 5,
+      "sha256": "263b54075526297f8407cec9dcccc81fe2693849ddf0cf4885b93546ea9d59d8"
+    },
+    {
+      "path": "artifacts/evidence/phase4/chaos/result-r11.txt",
+      "bytes": 101,
+      "lines": 5,
+      "sha256": "7225cdc17eeeb57d57958b28b4d2887e26fce022aab9eae30fd485b44ea3aac3"
+    },
+    {
+      "path": "artifacts/evidence/phase4/chaos/result-r9.txt",
+      "bytes": 70,
+      "lines": 4,
+      "sha256": "9e429a7af33571a3cceb0e4d0f0c95501b93eafdfb9e2b13ee48d79eac316bad"
+    },
+    {
+      "path": "artifacts/evidence/phase4/chaos/router-summary-r11.txt",
+      "bytes": 581,
+      "lines": 1,
+      "sha256": "a9d37f8bc9884d2117480d40e1e135c608a3931a9cfe6e70f542aabb6228c120"
+    },
+    {
+      "path": "artifacts/evidence/phase4/fuzz/state-sequence-campaign.json",
+      "bytes": 905,
+      "lines": 77,
+      "sha256": "1dee1f1b84c39e874cdd0bd7c0ec108acd2e395017adda1444caa0359098dde9"
+    },
+    {
+      "path": "artifacts/evidence/phase4/profiles/control-measurements.json",
+      "bytes": 756,
+      "lines": 1,
+      "sha256": "388b31c3149ab82ce0261b5e66b2dc3e0bababfd1763b2fe8da814cff318cb39"
+    },
+    {
+      "path": "artifacts/evidence/phase4/profiles/control-microbenchmark-summary.txt",
+      "bytes": 783,
+      "lines": 11,
+      "sha256": "ebb6c92239da04527f7dcbf22d9b7eca4f9490168d154e9dd323d37256e7bcb0"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/all_replicas_slow/manifest.json",
+      "bytes": 3769,
+      "lines": 61,
+      "sha256": "5a26f5791c1357d824a48bf726f47404e0ff378ee9d0048c9cc648068accd358"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/all_replicas_slow/recovery-qdisc.txt",
+      "bytes": 0,
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/all_replicas_slow/router-summary.txt",
+      "bytes": 2941,
+      "lines": 56,
+      "sha256": "574bf019366d55e6e254240a8b67bac7ae4a1bd4254997aa0b35e26ed1db165d"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/cancellation_aware/manifest.json",
+      "bytes": 3798,
+      "lines": 61,
+      "sha256": "b23524e4d7af0b992aaf0b9596a7e51de854fb8f5974a101fed43ac03d87f80c"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/cancellation_ignoring/manifest.json",
+      "bytes": 3805,
+      "lines": 61,
+      "sha256": "49d2cba856ce74a21d45162ef9657b26c117769fc957aec9c0c18fd765f0abfc"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/clean-checkout-validation.txt",
+      "bytes": 4074,
+      "lines": 27,
+      "sha256": "0bb9ae58e745f37f69bee4ad3591060b0423bb0601726cd216aee25160ffec85"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/compose-artifact-summary.tsv",
+      "bytes": 1077,
+      "lines": 24,
+      "sha256": "476a3cb7a770dd10dfaf2f9c49f0a414b0ad7ea90370cea330b55a12d23107c8"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/phase2_healthy/issue-lag.hdr.csv",
+      "bytes": 437,
+      "lines": 69,
+      "sha256": "c07168c7046af831b318d37ba2c30756d40f3fa0fbc086e91affa738a5f52b18"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/phase2_healthy/latency.hdr.csv",
+      "bytes": 1294,
+      "lines": 177,
+      "sha256": "662392edf157cbc92234eee35b7c978c98cdb312d07ed83995f42bbc07d6cce8"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/phase2_healthy/manifest.json",
+      "bytes": 3765,
+      "lines": 61,
+      "sha256": "a2fbfc9d29a0c04089e7b091f73d28388230a46452a3afd8d5ef422ea8dcab86"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/phase3_healthy/issue-lag.hdr.csv",
+      "bytes": 547,
+      "lines": 87,
+      "sha256": "7e982a9e98ab678e842a96ace1fd91fa3854db6d5cfbf2d47156f90a8d32fa9b"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/phase3_healthy/latency.hdr.csv",
+      "bytes": 1318,
+      "lines": 181,
+      "sha256": "179f406861ccfe20f1695ef40895e6e1a7f8203946415962e50aab39ddbd584f"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/phase3_healthy/manifest.json",
+      "bytes": 3761,
+      "lines": 61,
+      "sha256": "5c2144b7f7291a41db1c490cda43e7ada5fd64f859cf1a43bd0d6ea3a6a75e57"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/retry_storm/manifest.json",
+      "bytes": 3743,
+      "lines": 61,
+      "sha256": "f6177b7b4b34d7dc9ed29de603cf118a240261fb4b26fec356442617fb9d0e98"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/retry_storm/retry-storm-series.csv",
+      "bytes": 282,
+      "lines": 5,
+      "sha256": "572ded5c63e79d1ea7e609ad38283a75ed94fc2644cf8c958d646d020827d4a1"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/retry_storm/router-summary.txt",
+      "bytes": 2920,
+      "lines": 56,
+      "sha256": "e8842e081142760e0c4fd16607e0b00a305f3aeaf09c7b88e3aa66d70d1b1d9a"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/short_deadline/manifest.json",
+      "bytes": 3746,
+      "lines": 61,
+      "sha256": "4c4e4b112e02d61ba06c8679fb5c557fb1456b3440cb180180e6d089520e2275"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/soak-source-delta.txt",
+      "bytes": 1787,
+      "lines": 32,
+      "sha256": "a29ade22ea1098532903a7229eb1d89154b7bbb1d6001a5be07144bd56cad170"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/straggler_hedge_5ms/latency.hdr.csv",
+      "bytes": 2668,
+      "lines": 382,
+      "sha256": "f197e52330fc2879000c594f43e41a0db28df8f3686336cb331d492fa9c5f29d"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/straggler_hedge_5ms/manifest.json",
+      "bytes": 3816,
+      "lines": 61,
+      "sha256": "684d42edf311f812eff899294413d1ef81ec13415d253918c3848734d2f63a37"
+    },
+    {
+      "path": "artifacts/evidence/phase4/reproducibility/straggler_unhedged/manifest.json",
+      "bytes": 3790,
+      "lines": 61,
+      "sha256": "9f07f78812ccec00e9a2d12a23677c4ab26c6f2cd921935ce46d92fd5be74074"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/all-replicas-slow/issue-lag.hdr.csv",
+      "bytes": 1258,
+      "lines": 195,
+      "sha256": "f9d8eb7feefcef9a5bb620ed0bb40d8a46b1c316a7e9edf5ee389ee6b90e5b91"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/all-replicas-slow/latency.hdr.csv",
+      "bytes": 5329,
+      "lines": 821,
+      "sha256": "883515a5f981bdf17aaec7a49fa0a60efbd815e38a772b8a0b8583d9ffa3258d"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/all-replicas-slow/manifest.json",
+      "bytes": 3365,
+      "lines": 49,
+      "sha256": "2b00f2421b8efaaa0dd23f2210135c73ce9e8dd72f73ed610ffa79f490e829cc"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/burst/issue-lag.hdr.csv",
+      "bytes": 979,
+      "lines": 155,
+      "sha256": "e27cb9e780a528e0013cd9d6344d97685db1187288d53a249da74dbb892e3780"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/burst/latency.hdr.csv",
+      "bytes": 9765,
+      "lines": 1398,
+      "sha256": "19c543a35102e69790f675a6883d390c9534959c96c551503edcc27a1b78e9a6"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/burst/manifest.json",
+      "bytes": 3775,
+      "lines": 61,
+      "sha256": "7bd8fe86bbb3747c80c7d96abc1f65375a6d348efdd6dd96667287dfdd18956e"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/cpu-worker-limitation/issue-lag.hdr.csv",
+      "bytes": 1135,
+      "lines": 179,
+      "sha256": "fcad1056c9a3f4560edf3c71fdd6e9502d4f4387bfc1c4adef3ee281aacdfd62"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/cpu-worker-limitation/latency.hdr.csv",
+      "bytes": 7618,
+      "lines": 1126,
+      "sha256": "6a561c8ff2bc464a1d1ff410ca2bbff019b6b60be3fa73c3916131495b2996bf"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/cpu-worker-limitation/manifest.json",
+      "bytes": 3779,
+      "lines": 61,
+      "sha256": "67dfa0bae0f33a9e377310064b7f78a93e93d124db934e825fe7b1990a24a759"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/deadline-feasibility-analysis.json",
+      "bytes": 52866,
+      "lines": 1624,
+      "sha256": "f670e5f615568bfe688889b67b5b1b3a5d25ba6cd057849f986fd2d586a22538"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/downstream-slow/issue-lag.hdr.csv",
+      "bytes": 1241,
+      "lines": 193,
+      "sha256": "9fe86f1b6c21f7298a7f00f36cd730bfd4952d15938986f12c07f95a32098a52"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/downstream-slow/latency.hdr.csv",
+      "bytes": 1821,
+      "lines": 203,
+      "sha256": "3f9f59bd556416bc86a59f838fdaa5dd8ace02385fceb639956cd8d8e713027f"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/downstream-slow/manifest.json",
+      "bytes": 3789,
+      "lines": 61,
+      "sha256": "3544de0a12fd5b6a7c7e3d1712d5233f1d5d99d3afc8593fe4ac5904dfe12b11"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/full-policy-straggler/issue-lag.hdr.csv",
+      "bytes": 1038,
+      "lines": 164,
+      "sha256": "d03e9a1c6753a65113472cbfa16bfaf7315be1e0af8a6f79d7c0c9fa8956cdc5"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/full-policy-straggler/latency.hdr.csv",
+      "bytes": 7897,
+      "lines": 1104,
+      "sha256": "0c80b8b8ebb4a3791ba848e413a31d27abdd40978e5098b93ff14d1356d167a4"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/full-policy-straggler/manifest.json",
+      "bytes": 3796,
+      "lines": 61,
+      "sha256": "fcdb98a5f8de7accd94d47bddad2575f9f9f0087da9f298c59431e4e99bcdbbc"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/load-step-recovery/manifest.json",
+      "bytes": 3786,
+      "lines": 61,
+      "sha256": "1026f9a63563fffce5116c4396c37806f137e17a3a856390dd62037fc11413ed"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/load-step-recovery/router-resources.csv",
+      "bytes": 615,
+      "lines": 15,
+      "sha256": "d49e4d67aa19cd1e2686c827a1ab96f16349ede5923c284c6b7b1d8ccd2b1d85"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/load-step/manifest.json",
+      "bytes": 3813,
+      "lines": 61,
+      "sha256": "f23d49a062f08cd1b13243ecb4e825ae38d9be47e63d6c0ffaa084fc28d921cd"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/load-step/router-resources.csv",
+      "bytes": 627,
+      "lines": 15,
+      "sha256": "f6dc37e18fb5fff723db4d5200fc91106fc084a9c8db1a15d671b666323186b8"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-1/decision-samples.csv",
+      "bytes": 33745,
+      "lines": 101,
+      "sha256": "478845ae6b4d1565172c438861a63652e7b5bb454ae58b67af450d250f51dc82"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-1/issue-lag.hdr.csv",
+      "bytes": 717,
+      "lines": 113,
+      "sha256": "9bfe82f4a5b6ea4c47cc4aa91e23ebb85f15f9fcf075f381e7804b8a7d11d49e"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-1/latency.hdr.csv",
+      "bytes": 10960,
+      "lines": 1533,
+      "sha256": "c2ecafaa1b9ed9f4b7e40c3f088adeae851ac2726850b4af327db1c1c53baa2d"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-1/loadgen.stdout",
+      "bytes": 3805,
+      "lines": 61,
+      "sha256": "d3c8049da6d62930913bdc00c41f95098ff0d3ddd75579241867b6ecfb981b84"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-1/manifest.json",
+      "bytes": 3805,
+      "lines": 61,
+      "sha256": "d3c8049da6d62930913bdc00c41f95098ff0d3ddd75579241867b6ecfb981b84"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-1/router-resources.csv",
+      "bytes": 242,
+      "lines": 6,
+      "sha256": "f62968a9bcfc4cf03fac138ca09c51ca7128b3f4f00c4e9ea1623925ebcc852d"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-2/decision-samples.csv",
+      "bytes": 33787,
+      "lines": 101,
+      "sha256": "2435a01b0131522502fc3bd1ad7bb88552010c1ed715ffedd59fd03003bee886"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-2/issue-lag.hdr.csv",
+      "bytes": 792,
+      "lines": 126,
+      "sha256": "5b348e076c30e5a0e05fa0155f0f1b0112695de4c0bfa57e5ab16b1e36515312"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-2/latency.hdr.csv",
+      "bytes": 10452,
+      "lines": 1496,
+      "sha256": "ea96442b7c6bf3dd373e91dd36856d23d7bf8d84f1b51a29ae3c0493ba9c9dbe"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-2/loadgen.stdout",
+      "bytes": 3801,
+      "lines": 61,
+      "sha256": "16ed7db6e6c89746f9d5d2f3566ef3b2fadcfe0a2c017fbf2ae43823b0851d9d"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-2/manifest.json",
+      "bytes": 3801,
+      "lines": 61,
+      "sha256": "16ed7db6e6c89746f9d5d2f3566ef3b2fadcfe0a2c017fbf2ae43823b0851d9d"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-2/router-resources.csv",
+      "bytes": 246,
+      "lines": 6,
+      "sha256": "eb544c545f1bc8b9ebb813afb01d5d3f5e15ee5707d40b3157bf054250322402"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-3/decision-samples.csv",
+      "bytes": 33963,
+      "lines": 101,
+      "sha256": "5212aa4f486359008ffdd7f851981c4109f36f63d900993ffbf0c50e3a4f78cb"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-3/issue-lag.hdr.csv",
+      "bytes": 714,
+      "lines": 113,
+      "sha256": "5439b1d78452bd50a6c775f808ae3f2648acbdeadcc55e8e773b7234adc986d3"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-3/latency.hdr.csv",
+      "bytes": 11867,
+      "lines": 1677,
+      "sha256": "f71f8225ad9b44a1bfdfe5212a14c57183483d52d0cb76687a72dca0e7475641"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-3/loadgen.stdout",
+      "bytes": 3801,
+      "lines": 61,
+      "sha256": "fe4131cb235b5c701ce9eac45f818a5a54acc5b167d581a6c7dff3416324f151"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-3/manifest.json",
+      "bytes": 3801,
+      "lines": 61,
+      "sha256": "fe4131cb235b5c701ce9eac45f818a5a54acc5b167d581a6c7dff3416324f151"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/high-3/router-resources.csv",
+      "bytes": 244,
+      "lines": 6,
+      "sha256": "eebf8494fac20b10fbd09828f29807dd58105161b7802d4994525f87a5c943bd"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-1/decision-samples.csv",
+      "bytes": 6621,
+      "lines": 21,
+      "sha256": "bfcec34d60aa874be42574774082ea3e2d4597ca87042a167937746aed889e79"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-1/issue-lag.hdr.csv",
+      "bytes": 965,
+      "lines": 150,
+      "sha256": "601d87cb5ded2be0c54b6ffbab1dfa91b525b2963476fb14d9ad2f6947414a01"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-1/latency.hdr.csv",
+      "bytes": 4963,
+      "lines": 701,
+      "sha256": "bef294eeb36b15e3aaa8d938317ab1e52dcd694421c8270c3831ea3fcef35a81"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-1/loadgen.stdout",
+      "bytes": 3777,
+      "lines": 61,
+      "sha256": "aa59bad8d6912569c4b9ef6e3679960b32028cfefe8a65d5f1bb38bd7153d431"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-1/manifest.json",
+      "bytes": 3777,
+      "lines": 61,
+      "sha256": "aa59bad8d6912569c4b9ef6e3679960b32028cfefe8a65d5f1bb38bd7153d431"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-1/router-resources.csv",
+      "bytes": 244,
+      "lines": 6,
+      "sha256": "cebe1a630b4085c30151dfa544609c4933a8407d23e894aaf735113f0102afb7"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-2/decision-samples.csv",
+      "bytes": 6765,
+      "lines": 21,
+      "sha256": "e46a7973dfaa86d9e5009cdd1df5f0dcbf0ade343fa90a0917d77239ca402f46"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-2/issue-lag.hdr.csv",
+      "bytes": 973,
+      "lines": 154,
+      "sha256": "154b4e04ecf7d810dc54da04133d2047ed7c44bac4c3f56407a333d33fe94733"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-2/latency.hdr.csv",
+      "bytes": 5813,
+      "lines": 826,
+      "sha256": "bf0b522b735a877482ca4172e6147f19b25f77edfa92229ee00d3332aa31ba55"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-2/loadgen.stdout",
+      "bytes": 3776,
+      "lines": 61,
+      "sha256": "c56fe04057a1c439a46e4474e4905fe5e71c0a5a01e1e6ca7533ac33d56d0cd7"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-2/manifest.json",
+      "bytes": 3776,
+      "lines": 61,
+      "sha256": "c56fe04057a1c439a46e4474e4905fe5e71c0a5a01e1e6ca7533ac33d56d0cd7"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-2/router-resources.csv",
+      "bytes": 205,
+      "lines": 5,
+      "sha256": "8ba9b4528e5be1cb06a1ee224ad49e8d4d49d474ea61f8ebb72def787002b52d"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-3/decision-samples.csv",
+      "bytes": 6774,
+      "lines": 21,
+      "sha256": "f745a6bacb1981e78973a4f8892fc2cdfaca194909221103a3bb1971864eadb6"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-3/issue-lag.hdr.csv",
+      "bytes": 791,
+      "lines": 126,
+      "sha256": "dfbfd789c3a7f0719466b117c1af32d93a232766a631b1abe47ac6011fc5eca7"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-3/latency.hdr.csv",
+      "bytes": 7496,
+      "lines": 1069,
+      "sha256": "262a96614cbaa67cd3335e476b99f322eb4b0e42755a02a92415881d22e07438"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-3/loadgen.stdout",
+      "bytes": 3776,
+      "lines": 61,
+      "sha256": "5ceba8cdc0d1d33d6ff047a91b470313ab9b6203063870abb85ad54232194a81"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-3/manifest.json",
+      "bytes": 3776,
+      "lines": 61,
+      "sha256": "5ceba8cdc0d1d33d6ff047a91b470313ab9b6203063870abb85ad54232194a81"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/oscillation/low-3/router-resources.csv",
+      "bytes": 244,
+      "lines": 6,
+      "sha256": "f841eaee0c5e364547bc27ff4d00b7eb29cb33e88ef7b862801c1a29911b49c2"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/overload/issue-lag.hdr.csv",
+      "bytes": 1124,
+      "lines": 182,
+      "sha256": "292deeeb980cfcaa48d8b0ce2294f6b85cef61010baf8380c45967e720efdf2c"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/overload/latency.hdr.csv",
+      "bytes": 8952,
+      "lines": 1215,
+      "sha256": "2b1295350bcfdb16e7f83228316ac7a3a6c3144b5e058738bfb13bc7370b0922"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/overload/manifest.json",
+      "bytes": 3857,
+      "lines": 61,
+      "sha256": "5a7cdf87b3e17c2fc6372d88d02af6f513ba83d8682c7f5ba1575ecafb211d16"
+    },
+    {
+      "path": "artifacts/evidence/phase4/scenarios/recovery/manifest.json",
+      "bytes": 3777,
+      "lines": 61,
+      "sha256": "efac0a50c33cb9e12ee2796a9fcc392af9daca88c576cffaccc3e4a20a36fb0b"
+    },
+    {
+      "path": "artifacts/evidence/phase4/soaks/faulted/fault-event.json",
+      "bytes": 387,
+      "lines": 14,
+      "sha256": "04fa0bd71c128210a02f1c725f3405df1441bbaa0031ca761431734fdc8086af"
+    },
+    {
+      "path": "artifacts/evidence/phase4/soaks/faulted/issue-lag.hdr.csv",
+      "bytes": 2448,
+      "lines": 352,
+      "sha256": "256b1b7a1fe283566ae518935e283b6397506e8b8cdb8395bf3b2800a0e7e181"
+    },
+    {
+      "path": "artifacts/evidence/phase4/soaks/faulted/latency.hdr.csv",
+      "bytes": 22363,
+      "lines": 2812,
+      "sha256": "b03a1f08fc5b707a7d344ec4deb95828abb629e54e7937b416211efaa53d3923"
+    },
+    {
+      "path": "artifacts/evidence/phase4/soaks/faulted/manifest.json",
+      "bytes": 3831,
+      "lines": 61,
+      "sha256": "54a0a4a660060daa363c4ff56c97494c3b3b8cb64e4fd1c4bcdbe3bda82e775f"
+    },
+    {
+      "path": "artifacts/evidence/phase4/soaks/faulted/recovery-manifest.json",
+      "bytes": 3756,
+      "lines": 61,
+      "sha256": "36841cb128cc7ad629fc1b30b35625cb274e4512ffc2e4e493c222b844ffb79d"
+    },
+    {
+      "path": "artifacts/evidence/phase4/soaks/faulted/recovery.stdout",
+      "bytes": 3756,
+      "lines": 61,
+      "sha256": "36841cb128cc7ad629fc1b30b35625cb274e4512ffc2e4e493c222b844ffb79d"
+    },
+    {
+      "path": "artifacts/evidence/phase4/soaks/faulted/resource-analysis.json",
+      "bytes": 1312,
+      "lines": 60,
+      "sha256": "11e66f07e9e799557d1ebbed8410f71c26d8cdd72a5ace0cf8081e3ed0cafc9e"
+    },
+    {
+      "path": "artifacts/evidence/phase4/soaks/faulted/resources.csv",
+      "bytes": 4775,
+      "lines": 109,
+      "sha256": "cf7d7501c4a75a92431ed69225a969d90fce73ad7a532db4a80ac84904b58bb7"
+    },
+    {
+      "path": "artifacts/evidence/phase4/soaks/healthy/issue-lag.hdr.csv",
+      "bytes": 3545,
+      "lines": 502,
+      "sha256": "4c791792d0b1dcc22d2da8b2cc8486b558d1958258c02e3e50fd508898864ca4"
+    },
+    {
+      "path": "artifacts/evidence/phase4/soaks/healthy/latency.hdr.csv",
+      "bytes": 16018,
+      "lines": 1929,
+      "sha256": "e2968fe671854a4c1df29a22ea45387c5d1576dde62c42c4f0d50317fdb25366"
+    },
+    {
+      "path": "artifacts/evidence/phase4/soaks/healthy/manifest.json",
+      "bytes": 3823,
+      "lines": 61,
+      "sha256": "db685186089fa5540da7deac1976f23f84b78d6938c5e5307add628b5161d3fc"
+    },
+    {
+      "path": "artifacts/evidence/phase4/soaks/healthy/resource-analysis.json",
+      "bytes": 1313,
+      "lines": 60,
+      "sha256": "38a43083b627ec3a0e999fdc0826362efb0a36005d4b2f43d5193ac36c8abb94"
+    },
+    {
+      "path": "artifacts/evidence/phase4/soaks/healthy/resources.csv",
+      "bytes": 14181,
+      "lines": 326,
+      "sha256": "6b23cf71c1871721be3e98ca9da8b4ebc14b83819e9ec7c611b1fcc25ab4ef7e"
+    },
+    {
+      "path": "artifacts/evidence/phase4/startup-config/config-matrix-result.txt",
+      "bytes": 65,
+      "lines": 3,
+      "sha256": "ecabb1e5635863d4454fce46dcdfd3ce979eabd72f1f34c2a6b068931005981a"
+    },
+    {
+      "path": "artifacts/evidence/phase4/startup-config/startup-matrix-result.txt",
+      "bytes": 85,
+      "lines": 3,
+      "sha256": "b9efab07516d34c4ad5edcc01f3c8a693c3920ccc21cfff38b4aed00605e564a"
+    },
+    {
+      "path": "artifacts/evidence/phase4/static-analysis/clang-tidy-summary.txt",
+      "bytes": 620,
+      "lines": 13,
+      "sha256": "16bb5ef782027c9f45ac483bf718f6206cc2438ac2de31e9972221c98dfb0d10"
+    },
+    {
+      "path": "artifacts/reviews/phase3-evidence.txt",
+      "bytes": 5831,
+      "lines": 48,
+      "sha256": "c03feff44c73476f6d9d4991e4affc7b8c6592fb0e8d7170efbb2632d3a89af1"
+    },
+    {
+      "path": "artifacts/reviews/phase3-opus-architecture-brief.md",
+      "bytes": 6375,
+      "lines": 38,
+      "sha256": "3adb90810245dc638f3807bd0ae575e8e3b1358b750b786b2ba38462b6c9614d"
+    },
+    {
+      "path": "artifacts/reviews/phase3-opus-final-result.json",
+      "bytes": 516,
+      "lines": 1,
+      "sha256": "1cfff691c840ac8b5827cd19a882f144532ea575cd1e746adc11240626309b01"
+    },
+    {
+      "path": "artifacts/reviews/phase3-opus-final-task.txt",
+      "bytes": 9105,
+      "lines": 137,
+      "sha256": "0b08b090c1f4983b41e6cd2893e2708d0a57028c791c3eed07393c30caf3db34"
+    },
+    {
+      "path": "artifacts/reviews/phase3-sol-conclusions.txt",
+      "bytes": 1540,
+      "lines": 12,
+      "sha256": "30de841996a880c6a7103d9677a49381c6c589ca52f1136407bc311e64b9fcf5"
+    },
+    {
+      "path": "artifacts/reviews/phase3-sonnet-attemptmanager-race-review-evidence.txt",
+      "bytes": 1254,
+      "lines": 20,
+      "sha256": "98b541d9f74e72266717caaa5c8c4db05e1a7f33587394a562491a4262bedd43"
+    },
+    {
+      "path": "artifacts/reviews/phase3-sonnet-attemptmanager-race-review-result.json",
+      "bytes": 13062,
+      "lines": 1,
+      "sha256": "99e5358bceeac5404920c613486d674fc1c9158015e870b862b8eb5302f631f8"
+    },
+    {
+      "path": "artifacts/reviews/phase3-sonnet-attemptmanager-race-review-task.txt",
+      "bytes": 3442,
+      "lines": 61,
+      "sha256": "f26a2d35dd444c0103fa2e2fb8354fd701c6855a22edd9954af551cae2ff74f2"
+    },
+    {
+      "path": "artifacts/reviews/phase3-sonnet-followup-brief.txt",
+      "bytes": 2599,
+      "lines": 47,
+      "sha256": "3b14122f0cf5bbd78bbdf04eb4edd42956562c0255dbfabfe714595499505dc9"
+    },
+    {
+      "path": "artifacts/reviews/phase3-sonnet-followup-evidence.txt",
+      "bytes": 366,
+      "lines": 11,
+      "sha256": "0b221d65e63856ffe21fd6ae52f1dece199f2c4c19eb8bd43591276cc9f8aa46"
+    },
+    {
+      "path": "artifacts/reviews/phase4-benchmark-environment.txt",
+      "bytes": 1453,
+      "lines": 26,
+      "sha256": "b8d79cae9293058586328bcf7b8581e865f8dd12ed189fd5f879269bb0ae5e6e"
+    },
+    {
+      "path": "artifacts/reviews/phase4-benchmark-provenance.txt",
+      "bytes": 1484,
+      "lines": 25,
+      "sha256": "cfc6ed4bef8f002a185a51a6af8e163fe37b2ea3d4e0acb3a57f547373fb864f"
+    },
+    {
+      "path": "artifacts/reviews/phase4-hardening-evidence.txt",
+      "bytes": 2856,
+      "lines": 38,
+      "sha256": "9b4cba5542b4e692d034f4eeea7754668d7f6b582c53cbe82e06620ebb655fd8"
+    },
+    {
+      "path": "artifacts/reviews/phase4-opus-early-result.json",
+      "bytes": 21424,
+      "lines": 1,
+      "sha256": "8678d282fd574c5145a84a651dcf22659b4f1977d966f0069735f6a0252763ab"
+    },
+    {
+      "path": "artifacts/reviews/phase4-opus-early-task.md",
+      "bytes": 13739,
+      "lines": 114,
+      "sha256": "f6672f4c5b18f67e775fb4d2eb9495be609bf8541a5c3d4e8ba0d97f50902786"
+    },
+    {
+      "path": "artifacts/reviews/phase4-opus-final-disposition.md",
+      "bytes": 2676,
+      "lines": 21,
+      "sha256": "7669f031cd1d31900b2a403d10b6311d361b8ae211a1c5611373b19560ed0611"
+    },
+    {
+      "path": "artifacts/reviews/phase4-opus-final-task.md",
+      "bytes": 5564,
+      "lines": 94,
+      "sha256": "a765ff957369178efb947e6aebebb5e11932cc95f5ad53e600af7f857ec01955"
+    },
+    {
+      "path": "artifacts/reviews/phase4-opus-source-context.md",
+      "bytes": 80265,
+      "lines": 1782,
+      "sha256": "563dab6a8042a06a81c7606db3b10ddf0e30e3ac233c1e1cfffa6a272c5c1b3d"
+    },
+    {
+      "path": "artifacts/reviews/phase4-p999-threshold-test.txt",
+      "bytes": 628,
+      "lines": 12,
+      "sha256": "83aa1c4f4f1a87a53af7e18a7f1277df2b7c38c029bd547f0a331ee423b7545f"
+    },
+    {
+      "path": "artifacts/reviews/phase4-sol-high-plan-conclusions.txt",
+      "bytes": 4249,
+      "lines": 67,
+      "sha256": "78b29b5b043912d08bc76cae3eae7c815fb6be3ceb91b5d7247864c1be364e15"
+    },
+    {
+      "path": "artifacts/reviews/phase4-sol-max-findings.md",
+      "bytes": 3751,
+      "lines": 66,
+      "sha256": "c8537e57918c96e2eac08f92d334eca4b0aa0e4b0ea9662612216acbd6a3c355"
+    },
+    {
+      "path": "artifacts/reviews/phase4-sonnet-benchmark-disposition.md",
+      "bytes": 3289,
+      "lines": 55,
+      "sha256": "b8bcde37a8c06d7cd2aa1975900815165af4fde4baa8b9e3d44893d9ac4658a0"
+    },
+    {
+      "path": "artifacts/reviews/phase4-sonnet-benchmark-result.json",
+      "bytes": 10139,
+      "lines": 1,
+      "sha256": "db2bfefc8cdae02fa8e932c26f3ef92b96aa99491c1475fc49ff48e0275078ca"
+    },
+    {
+      "path": "artifacts/reviews/phase4-sonnet-benchmark-task.md",
+      "bytes": 3514,
+      "lines": 62,
+      "sha256": "768979bf14a03f9fe2450728f17b582c27106200a1eb8a5388c4245a334f9e63"
+    },
+    {
+      "path": "artifacts/reviews/phase4-sonnet-hardening-result.json",
+      "bytes": 305,
+      "lines": 13,
+      "sha256": "23892a5ef1f38474485bc8d4ce160d4f20c7cce8b07e75f202197f2bbcceca5b"
+    },
+    {
+      "path": "artifacts/reviews/phase4-sonnet-hardening-task.md",
+      "bytes": 4077,
+      "lines": 40,
+      "sha256": "fa16295f74665089ce4259bdf008f73d284ff6a5d927a2c6a1c2c622fc5a2a17"
+    },
+    {
+      "path": "docs/architecture/01_SYSTEM_ARCHITECTURE.md",
+      "bytes": 8135,
+      "lines": 292,
+      "sha256": "c69761f4eff3f4a74738166d9e08ee7192166e04b361c0d49c79b2cbcf1a1552"
+    },
+    {
+      "path": "docs/architecture/02_REQUEST_LIFECYCLE_AND_CONTROL.md",
+      "bytes": 7284,
+      "lines": 247,
+      "sha256": "a2a96e6af41eb69ab0073c6388352e95c1f94d18f8822e70d474a23d3420ff80"
+    },
+    {
+      "path": "docs/architecture/03_INVARIANTS_AND_CORRECTNESS.md",
+      "bytes": 6707,
+      "lines": 172,
+      "sha256": "6e8f490e6fb98ca1a5a65c82d7b5376ad9affd4403f63f7fd459a744de72c8f0"
+    },
+    {
+      "path": "docs/architecture/05_TESTING_AND_VERIFICATION.md",
+      "bytes": 7302,
+      "lines": 311,
+      "sha256": "75557ebe5093eaf3a23568829062ec17aaa3a6d1baeebd4264e93b7d18133a36"
+    },
+    {
+      "path": "docs/architecture/06_BENCHMARK_METHODOLOGY.md",
+      "bytes": 7913,
+      "lines": 285,
+      "sha256": "51b4e68a494fcbda3b39d7e72fb54795c0ff2d0aee704dfd7a1acd2ec9cea078"
+    },
+    {
+      "path": "docs/architecture/07_OBSERVABILITY_AND_OPERATIONS.md",
+      "bytes": 5101,
+      "lines": 220,
+      "sha256": "7021b95e51c32a76dc7fe745c518d8fef4523d4418e41b6192be2d1c2ff7011a"
+    },
+    {
+      "path": "docs/architecture/08_SECURITY_AND_ROBUSTNESS.md",
+      "bytes": 4906,
+      "lines": 143,
+      "sha256": "809e98bf9dff14b848b8940b5eb4c40a5a76db8b0692fcbe35a1d975b4d6e0b7"
+    },
+    {
+      "path": "docs/architecture/09_CI_RELEASE_GATES.md",
+      "bytes": 4975,
+      "lines": 144,
+      "sha256": "b83455ab06bb9197f9a0d1e89aa26211c182d4f2f3a91437521ee103df554b0f"
+    },
+    {
+      "path": "docs/architecture/10_IMPLEMENTATION_PLAN.md",
+      "bytes": 3811,
+      "lines": 131,
+      "sha256": "9635810524b743e4dd2beddc107ae6d8cb8df757166cca33f306d0af9ff76b2e"
+    },
+    {
+      "path": "docs/architecture/11_REPOSITORY_LAYOUT.md",
+      "bytes": 4637,
+      "lines": 183,
+      "sha256": "c5507d53f25cb035652daa2c4067b86a6b4e5d3a1d16ed6dea86c2d0ff91e7cd"
+    },
+    {
+      "path": "docs/architecture/12_TRACEABILITY_MATRIX.md",
+      "bytes": 12861,
+      "lines": 97,
+      "sha256": "8331c7a9c7c6b24308d8fb819039ecc6cbd19fa78c2929f4b0265fa9e520e700"
+    },
+    {
+      "path": "docs/architecture/14_REFERENCES.md",
+      "bytes": 2130,
+      "lines": 58,
+      "sha256": "195b0db6402f83b56612663522c5feea9ebd0deb95c8218dbab1b25df6931e2b"
+    },
+    {
+      "path": "docs/architecture/15_PRODUCTION_READINESS_REVIEW.md",
+      "bytes": 10467,
+      "lines": 57,
+      "sha256": "d9db374bd9d5ea04ec19445404cf1b7967ccfd31e6690fc039c0ee95393de095"
+    },
+    {
+      "path": "docs/architecture/ADR-001_PINNED_GRPC_DEPENDENCIES.md",
+      "bytes": 6471,
+      "lines": 108,
+      "sha256": "db19e4ee3e72d059c75bb6bda79a71527bbca5ccd18bf516e7162f72ea3d3692"
+    },
+    {
+      "path": "docs/architecture/ADR-002_PHASE2_ADAPTIVE_CONTROL.md",
+      "bytes": 7432,
+      "lines": 129,
+      "sha256": "caa107d35709d0b3c33e270a85bd0100ea7af13b7b6bcfe9c54f1ea8625b62c4"
+    },
+    {
+      "path": "docs/architecture/ADR-003_ATTEMPT_MANAGEMENT.md",
+      "bytes": 9206,
+      "lines": 141,
+      "sha256": "af345fb0eb694607ace9627356449ed4907cb65b0c473556c1c2afa9a8def8ff"
+    },
+    {
+      "path": "docs/failures/04_FAILURE_MODEL_AND_FAULT_LAB.md",
+      "bytes": 8379,
+      "lines": 234,
+      "sha256": "42a4eb915dfca126aabd99b8e0203499db1b2d363246208f17e076958c079736"
+    },
+    {
+      "path": "docs/failures/phase4_fault_coverage.csv",
+      "bytes": 30410,
+      "lines": 121,
+      "sha256": "66852256d43aec3e7c8230f5f4198eed6e7f203db8b0fa47e9dbef3c3ec9ced3"
+    },
+    {
+      "path": "docs/interview/13_INTERVIEW_READINESS.md",
+      "bytes": 11074,
+      "lines": 202,
+      "sha256": "b1b59da0c5312ae134f69e275ec99d1781fe98907e5519987fbec3521a32b6d8"
+    },
+    {
+      "path": "include/artc/bench/arrival_schedule.h",
+      "bytes": 935,
+      "lines": 31,
+      "sha256": "a977d28cae24ad944292dd2a002e8ac004bd3241395dd05ce580f7d416320f3d"
+    },
+    {
+      "path": "include/artc/bench/histogram.h",
+      "bytes": 1156,
+      "lines": 46,
+      "sha256": "6a891cdc54c4a804692c7b818fbc2d0580d44516e708e6896cceb06cc561aadc"
+    },
+    {
+      "path": "include/artc/control/phase2.h",
+      "bytes": 10280,
+      "lines": 304,
+      "sha256": "a06846adcff9723f2903d3adaf946416793a4f74e3ad9adc45321a07d6a65f1e"
+    },
+    {
+      "path": "include/artc/routing/selector.h",
+      "bytes": 7128,
+      "lines": 219,
+      "sha256": "1bd1f07a706a73c259dbe965aef32717fcc958fc158cf584952b3ffa65c32072"
+    },
+    {
+      "path": "include/artc/rpc/attempt_budget.h",
+      "bytes": 3038,
+      "lines": 102,
+      "sha256": "0fcde489b3f43aa33cbd8c54d38a6a871b04ef741ce22604f4af546ffb0b1faa"
+    },
+    {
+      "path": "include/artc/rpc/attempt_policy.h",
+      "bytes": 8058,
+      "lines": 216,
+      "sha256": "6ba4ef52f620821656830ab13d440c96c6d9d9adf1ed41326afb8c615e636d75"
+    },
+    {
+      "path": "include/artc/rpc/services.h",
+      "bytes": 6821,
+      "lines": 182,
+      "sha256": "647d20c61ad8de04aa168d3f6f568c4261751e726da5fa39da9093c92f454e0c"
+    },
+    {
+      "path": "lab/Dockerfile",
+      "bytes": 360,
+      "lines": 12,
+      "sha256": "71c47bec62531edb5916d7d13261af171e7c2cd498897c9885058889f5caf537"
+    },
+    {
+      "path": "lab/analyze_phase2.py",
+      "bytes": 13964,
+      "lines": 305,
+      "sha256": "b1150ac11eb6e06d028c1dd756633722ac701d14a95be2bc11c666ae16970f5c"
+    },
+    {
+      "path": "lab/analyze_phase2_resources.py",
+      "bytes": 4943,
+      "lines": 121,
+      "sha256": "ea55529c57a47480e1a0809501677f7441dc680e76f261636fe5ef159810e76f"
+    },
+    {
+      "path": "lab/compose.yaml",
+      "bytes": 10204,
+      "lines": 206,
+      "sha256": "fd12c4af470f765efe5d880236ed5f1b8ad6b8bfbd70412a13cc646d964fafc1"
+    },
+    {
+      "path": "lab/run_phase1_gates.sh",
+      "bytes": 9500,
+      "lines": 272,
+      "sha256": "618c7590860eae648cee5acf7337e8a390e219b109d881a0dea61ec273fa2b6b"
+    },
+    {
+      "path": "lab/run_phase2_experiments.sh",
+      "bytes": 15395,
+      "lines": 428,
+      "sha256": "9d58e250e032b515c4cf634f310bbb2e9f6b0d704a65dd5ce517ad88e304b99c"
+    },
+    {
+      "path": "lab/run_phase2_gates.sh",
+      "bytes": 3156,
+      "lines": 85,
+      "sha256": "e37980c4c021ac72652e2efd38b38834fc7c707e81973b5df641476b65f09b04"
+    },
+    {
+      "path": "lab/run_phase2_soak.sh",
+      "bytes": 11966,
+      "lines": 310,
+      "sha256": "4630deb21776f05112f844fa8a8eabcd00d203ac0948bd9db2c349bf2782eec5"
+    },
+    {
+      "path": "lab/run_phase3_gates.sh",
+      "bytes": 20436,
+      "lines": 498,
+      "sha256": "39fde3096a875f0f075a3a47bad5d913fc883dca36670b5d4371c573f351e2cb"
+    },
+    {
+      "path": "lab/run_phase4_chaos.sh",
+      "bytes": 32861,
+      "lines": 825,
+      "sha256": "540f6dd2419392df9020aea0b075c9952f0d2241aeb14f0f97f580cdb6b1c9c9"
+    },
+    {
+      "path": "lab/run_phase4_config_matrix.sh",
+      "bytes": 6365,
+      "lines": 136,
+      "sha256": "7777e8e124ea46b6cb88ceec6d5f3e67746fd0b18be690cb42eaf6ad16cd871f"
+    },
+    {
+      "path": "lab/run_phase4_startup_matrix.sh",
+      "bytes": 11758,
+      "lines": 311,
+      "sha256": "7b1eb22d6639c6f7f8a19394de110303ce997f4e327fb196896b188e7ffc70bd"
+    },
+    {
+      "path": "lab/run_phase4_state_fuzz.sh",
+      "bytes": 4918,
+      "lines": 145,
+      "sha256": "e53cf96e2bcc01867227baf545baae1cc059fdbaf2154396fe47734033b087a7"
+    },
+    {
+      "path": "lab/validate_artifacts.py",
+      "bytes": 14201,
+      "lines": 248,
+      "sha256": "e45610de58a408e05f9d4272488bd55fdc2a7b7932f91198dbabdd2e5e45c6df"
+    },
+    {
+      "path": "proto/traffic.proto",
+      "bytes": 535,
+      "lines": 29,
+      "sha256": "4c72b9ec52869cb5b9015c203937ce1eda11cdfa75fe02832cfd26307e7265e9"
+    },
+    {
+      "path": "src/app/attempt_test_control.h",
+      "bytes": 1014,
+      "lines": 44,
+      "sha256": "b77fbcf1340959fc6cfe0f2aef9f7424b98aaa8cd0aa0864ca92a6c353b4226f"
+    },
+    {
+      "path": "src/app/lab_main.cc",
+      "bytes": 22623,
+      "lines": 451,
+      "sha256": "b84b76f5706fa86ac4a0622f2c1a8297bd04e8495a95d0534e055e9252dc6807"
+    },
+    {
+      "path": "src/app/services.cc",
+      "bytes": 99258,
+      "lines": 2331,
+      "sha256": "3145d95369641e9c84228c391c39b2a6c938eb689214376f467ccdf38891fd5a"
+    },
+    {
+      "path": "src/bench/arrival_schedule.cc",
+      "bytes": 6827,
+      "lines": 174,
+      "sha256": "f4d151f7bbf2b495db6243b6ff86fed8953c820157f2abe27ea596dad01e41b8"
+    },
+    {
+      "path": "src/bench/control_bench_main.cc",
+      "bytes": 6729,
+      "lines": 170,
+      "sha256": "7b75c8216562aef71ffd5d6643a64224a0cda03dbd32d2a53f5bd0e9276a5bd3"
+    },
+    {
+      "path": "src/bench/histogram.cc",
+      "bytes": 3094,
+      "lines": 88,
+      "sha256": "a602f67f76453239ee6b525536ec099d059bc790b06b82b9effe8af58512461c"
+    },
+    {
+      "path": "src/bench/loadgen_main.cc",
+      "bytes": 35179,
+      "lines": 809,
+      "sha256": "fc119083bbd2f50617f06ed2e5c5363eb851c1b1dd74306fcea5de879522c94d"
+    },
+    {
+      "path": "src/control/phase2.cc",
+      "bytes": 35304,
+      "lines": 818,
+      "sha256": "3a826344692d4c4efc341b1bdbd1642d84f480dd632d6fdf16ed9c183f7e07e6"
+    },
+    {
+      "path": "src/routing/selector.cc",
+      "bytes": 15750,
+      "lines": 404,
+      "sha256": "10e2a9bed5b95a51b8dcab8608f85fb490384c095a0a4148286831eec2492eb5"
+    },
+    {
+      "path": "tests/integration/attempt_management_test.cc",
+      "bytes": 145220,
+      "lines": 3356,
+      "sha256": "02105f8ed2b9206c2e7ec7b8aebeb34c97b77a7a421ef2e730389285c685fb46"
+    },
+    {
+      "path": "tests/integration/attempt_test_driver.h",
+      "bytes": 6098,
+      "lines": 202,
+      "sha256": "fbc32fa248bb444409d121e1180b6e0cb593a5fb72b18505fa835d06c28f88ab"
+    },
+    {
+      "path": "tests/integration/rpc_services_test.cc",
+      "bytes": 10885,
+      "lines": 274,
+      "sha256": "cdd0c664fec9d4efb42ba3728ce69e2c0485a9057ca076416fd7c5a1fa3c95d6"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/CMakeLists.txt",
+      "bytes": 2659,
+      "lines": 67,
+      "sha256": "68e7fab049306ed744b1a94c5665b4914ddad69ee287e568b23eac1f3709206d"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/README.md",
+      "bytes": 7139,
+      "lines": 148,
+      "sha256": "d1aef903c8fb6b837028b34d76ff5271645f695ec3cc93d63de0fee5c0870029"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/artc-lifecycle-audit.txt",
+      "bytes": 2774,
+      "lines": 53,
+      "sha256": "76340188eca6c2ef4cb60a21662fa3dabb0ae2f09afe5573ca7eb606e9158808"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/artc-system-health-report.log",
+      "bytes": 9508,
+      "lines": 77,
+      "sha256": "104e3d8b328b8d99332aaab76afef981d3207b6339a262d5d932cab1398048b4"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/artc-system-ldd.txt",
+      "bytes": 6649,
+      "lines": 63,
+      "sha256": "0d7a9d6204daebdd679ccb93e93454a715f6a60f27888a4f25f75389be6b289e"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/instrumentation-check.txt",
+      "bytes": 675,
+      "lines": 20,
+      "sha256": "8fcbaf848a8b4c7a58b7414fd38a99939be66d39ba5e6385e99ed3c5dbb85fae"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/old-source-build-recipe.txt",
+      "bytes": 1993,
+      "lines": 41,
+      "sha256": "6bf9073ccc860a8185cf579a17c42ac55dc7668e5561ffa9dea2a135ddd124d4"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/old-source-ldd.txt",
+      "bytes": 447,
+      "lines": 7,
+      "sha256": "a5d4eb03d26dc88ae882c4882c0cb6e35614eb9f384fda18ea00e5a0271aea1c"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/old-source-stack.txt",
+      "bytes": 2822,
+      "lines": 57,
+      "sha256": "36b5dc15357075008b784d48e3bb05ae9e81404d89c4755ad313dce332064b93"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/old-source-startup-race.txt",
+      "bytes": 13181,
+      "lines": 77,
+      "sha256": "a24f37555dafc817df7cd377d37da1ce9fbf48294c7a6aeae1d6ae63c02a09ad"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/pinned-artc-generator-concurrency.txt",
+      "bytes": 1079,
+      "lines": 19,
+      "sha256": "0c23924c9d31af30e84c515e3b87348f112b37c660dcb70c18b636cfcc4bf69b"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/pinned-artc-ldd.txt",
+      "bytes": 514,
+      "lines": 8,
+      "sha256": "832805169e1e1dd2725746ef4771438ad3ffd711a32555c6238a32dd13da7610"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/pinned-artc-shutdown.txt",
+      "bytes": 827,
+      "lines": 17,
+      "sha256": "8e15b2fde77f2fa167e8572c7949f53246923ca79c44b211aa862abc5b1b9d4e"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/pinned-artc-tsan-suite.log",
+      "bytes": 4978,
+      "lines": 58,
+      "sha256": "6333fd6e9b40bf6f793a7ba391950777687380686c17150a1c3a7a2ac37d0bee"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/pinned-benchmark-comparison.txt",
+      "bytes": 4232,
+      "lines": 76,
+      "sha256": "fd930c6692e9d5ce57c3e4757981cdccb9602b5e34d5eb61782984a9e5ef54d5"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/pinned-clean-run.log",
+      "bytes": 152,
+      "lines": 6,
+      "sha256": "8d87e48bf05cf92b1f7a682e70889eb900fcd58522114a4a86e247ed78042879"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/pinned-health-repetitions.txt",
+      "bytes": 382,
+      "lines": 9,
+      "sha256": "e91caadcd32f25eb097dfe002a6f405a87ab4280927cd0d578f22068daec53c0"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/pinned-ldd.txt",
+      "bytes": 447,
+      "lines": 7,
+      "sha256": "4b9940b5d5ad5338996aa5fb9aa2b98598687692b1160c3c5b1879e857f2a497"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/pinned-repetitions.txt",
+      "bytes": 301,
+      "lines": 7,
+      "sha256": "90cfc5a13fcc9fa3006e7ae3d751422e4d87768165e600365661ffb6c0f27d41"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/pinned-stack.txt",
+      "bytes": 2008,
+      "lines": 43,
+      "sha256": "1090758b0d0331cc8fb3701d68b2b3bad971d40e6fac3f67259485853c2c9f0d"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/system-epoll-report.log",
+      "bytes": 2484,
+      "lines": 24,
+      "sha256": "fc7ce235c2b5f14b7993368ef8057542e65ed9fa9a74ba267a8b81b9f73fcf25"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/system-graphcycles-report.log",
+      "bytes": 2092,
+      "lines": 21,
+      "sha256": "5067f539e7c555f53ed8f46bb703c73fa3e0ddb481ff2d85ec6aa31b65e552a9"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/system-image-runtime.txt",
+      "bytes": 6184,
+      "lines": 64,
+      "sha256": "2a9f9b6577c18351e3981698d053a760c82aa1bc82a22e26c573d6517b9adda1"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/system-repetitions.txt",
+      "bytes": 1701,
+      "lines": 36,
+      "sha256": "7b22a85e310e12b62397367736fc18ddf86222266abe58ecb0821c3715936880"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/system-reproducer-ldd.txt",
+      "bytes": 6649,
+      "lines": 63,
+      "sha256": "d4f0eb44fad77009092766316e0d462508b7ca53deeac8312bb2ea0f6e6f6729"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/system-stack.txt",
+      "bytes": 2761,
+      "lines": 58,
+      "sha256": "25730291978707ded589b8820569f4e536aed2675cb413f69672444234240e9e"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/tsan-positive-control-report.txt",
+      "bytes": 3051,
+      "lines": 34,
+      "sha256": "40c63ff123edd9d0d3dd7f3e2c404bae75914d15b92cf5acb0d84d0345829846"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/evidence/tsan-positive-control.txt",
+      "bytes": 503,
+      "lines": 12,
+      "sha256": "472ee4b072dbb1cb34086d1559f05ecbc25e0225a4c40ee9a94da09220a87f63"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/main.cc",
+      "bytes": 1795,
+      "lines": 57,
+      "sha256": "462fa920cb87427a7761830f493b404dc4c27e89844a7a4aae29c9f2bb3c788a"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/positive_control.cc",
+      "bytes": 418,
+      "lines": 19,
+      "sha256": "25a623b78ba01a2e5808ea57adf79a6645c11170fcd7cfe3e06117dc7b04c124"
+    },
+    {
+      "path": "tests/repro/tsan_grpc_startup/probe.proto",
+      "bytes": 177,
+      "lines": 13,
+      "sha256": "6207e3bbd664772962afb6cae97cbb44ef136b74de133810b8fba764fdc73f56"
+    },
+    {
+      "path": "tests/unit/arrival_schedule_test.cc",
+      "bytes": 4431,
+      "lines": 110,
+      "sha256": "f93d3be4372ca21e15cc065ce8757d0e204ff1d069b9b73faa09f8fc7175014d"
+    },
+    {
+      "path": "tests/unit/attempt_policy_test.cc",
+      "bytes": 6791,
+      "lines": 188,
+      "sha256": "96a92d85934922e572f55be79afc4ae843c535fcbf39eb70977567c7ff67529b"
+    },
+    {
+      "path": "tests/unit/histogram_test.cc",
+      "bytes": 2583,
+      "lines": 81,
+      "sha256": "3e36d7ea0a14e82da0b23bfc98be79e904f916cae9b49cbb4f8e7024381484bb"
+    },
+    {
+      "path": "tests/unit/phase2_test.cc",
+      "bytes": 34089,
+      "lines": 815,
+      "sha256": "0902f6f4a768f066a51bbb2ce1c5f6a1b812ef5193164d4bd7b9c70a45e2b53e"
+    },
+    {
+      "path": "tests/unit/protocol_test.cc",
+      "bytes": 842,
+      "lines": 28,
+      "sha256": "83447eb09d87c70b0a6a35c7434c9705db96b4e4c4e6ba7d0149d85b85fd9955"
+    },
+    {
+      "path": "tests/unit/selector_test.cc",
+      "bytes": 5233,
+      "lines": 141,
+      "sha256": "caf894a32dd27b655254f7072f5850a72031a7e291bf23dea5675b7f1006cbc1"
+    }
+  ]
+}

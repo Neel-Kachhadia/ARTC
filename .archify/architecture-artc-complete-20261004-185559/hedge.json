@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "One straggler; a hedge wins",
+    "subtitle": "CONCEPTUAL EXAMPLE; explicit idempotency and hedging enabled",
+    "output": ".archify/architecture-artc-complete-20261004-185559/hedge.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "column_fit": "spread",
+    "viewBox": [
+      1200,
+      740
+    ],
+    "repository": {
+      "url": "https://github.com/Neel-Kachhadia/ARTC",
+      "provider": "github",
+      "revision": "e883eb666b822cf8d48431dd29e30205979f6b1c"
+    }
+  },
+  "participants": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Client",
+      "sources": [
+        {
+          "path": "src/bench/loadgen_main.cc",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "manager",
+      "type": "backend",
+      "label": "Attempts",
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 767
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "backend",
+      "label": "A2 slow",
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 263
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "backend",
+      "label": "A3 healthy",
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 263
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "hedge-step-0",
+      "from": "client",
+      "to": "manager",
+      "y": 180,
+      "label": "One logical RPC",
+      "variant": "emphasis"
+    },
+    {
+      "id": "hedge-step-1",
+      "from": "manager",
+      "to": "a2",
+      "y": 240,
+      "label": "Primary starts",
+      "variant": "default"
+    },
+    {
+      "id": "hedge-step-2",
+      "from": "manager",
+      "to": "a3",
+      "y": 300,
+      "label": "Hedge after delay + gates",
+      "variant": "emphasis"
+    },
+    {
+      "id": "hedge-step-3",
+      "from": "a3",
+      "to": "manager",
+      "y": 360,
+      "label": "First valid success",
+      "variant": "return"
+    },
+    {
+      "id": "hedge-step-4",
+      "from": "manager",
+      "to": "a2",
+      "y": 420,
+      "label": "TryCancel loser; best effort",
+      "variant": "security"
+    },
+    {
+      "id": "hedge-step-5",
+      "from": "manager",
+      "to": "client",
+      "y": 480,
+      "label": "One response; attempt count 2",
+      "variant": "return"
+    },
+    {
+      "id": "hedge-step-6",
+      "from": "a2",
+      "to": "manager",
+      "y": 540,
+      "label": "Late local callback; account only",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Remote work boundary",
+      "items": [
+        "TryCancel does not prove A2 stopped work.",
+        "Service-side summaries measure work after cancellation."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Local admission boundary",
+      "items": [
+        "Hold permit until loser OnDone accounts.",
+        "Callback destructor separately signals shutdown drain."
+      ]
+    }
+  ]
+}

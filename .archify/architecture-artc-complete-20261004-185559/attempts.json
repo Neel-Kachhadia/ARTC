@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "One logical request; bounded attempts",
+    "subtitle": "Current implementation; conceptual topology",
+    "output": ".archify/architecture-artc-complete-20261004-185559/attempts.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "repository": {
+      "url": "https://github.com/Neel-Kachhadia/ARTC",
+      "provider": "github",
+      "revision": "e883eb666b822cf8d48431dd29e30205979f6b1c"
+    },
+    "legend": {
+      "entries": {
+        "backend": {
+          "label": "Request / backend"
+        },
+        "security": {
+          "label": "Admission / safety"
+        },
+        "database": {
+          "label": "Control state"
+        },
+        "messagebus": {
+          "label": "Evidence"
+        },
+        "external": {
+          "label": "Client / lab"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "logical",
+      "type": "backend",
+      "label": "Logical request",
+      "sublabel": "One caller-visible terminal",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 725
+        }
+      ],
+      "pos": [
+        60,
+        100
+      ]
+    },
+    {
+      "id": "manager",
+      "type": "backend",
+      "label": "AttemptManager",
+      "sublabel": "One mutex owns decisions",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 767
+        }
+      ],
+      "pos": [
+        400,
+        100
+      ]
+    },
+    {
+      "id": "primary",
+      "type": "backend",
+      "label": "Primary",
+      "sublabel": "No extra-attempt token",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1574
+        }
+      ],
+      "pos": [
+        740,
+        100
+      ]
+    },
+    {
+      "id": "hedge",
+      "type": "security",
+      "label": "Optional hedge",
+      "sublabel": "Concurrent; separate budget",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1265
+        }
+      ],
+      "pos": [
+        740,
+        280
+      ]
+    },
+    {
+      "id": "retry",
+      "type": "security",
+      "label": "Optional retry",
+      "sublabel": "After active group drains",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1445
+        }
+      ],
+      "pos": [
+        400,
+        280
+      ]
+    },
+    {
+      "id": "terminal",
+      "type": "backend",
+      "label": "Exactly one result",
+      "sublabel": "Terminal state; cancel losers",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1723
+        }
+      ],
+      "pos": [
+        60,
+        280
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "logical-to-manager",
+      "from": "logical",
+      "to": "manager",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "manager-to-primary",
+      "from": "manager",
+      "to": "primary",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "manager-to-hedge",
+      "from": "manager",
+      "to": "hedge",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "manager-to-retry",
+      "from": "manager",
+      "to": "retry",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "primary-to-terminal",
+      "from": "primary",
+      "to": "terminal",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "hedge-to-terminal",
+      "from": "hedge",
+      "to": "terminal",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "retry-to-terminal",
+      "from": "retry",
+      "to": "terminal",
+      "label": "",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Trace this diagram",
+      "items": [
+        "Click a component for frozen source references.",
+        "See the corresponding guide section for decisions, tests and evidence."
+      ]
+    }
+  ]
+}

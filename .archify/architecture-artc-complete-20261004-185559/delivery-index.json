@@ -1,0 +1,1706 @@
+{
+  "revision": "e883eb666b822cf8d48431dd29e30205979f6b1c",
+  "diagrams": [
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/candidate.json",
+        "sha256": "6eb77434ad200e12ccabcbb783243db232b5368f55e8496fbe0ac60e1a2c866c",
+        "bytes": 12036
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/master.html",
+        "sha256": "dbef6da25209dafd735f1a19eb25668160f058c8d3bdffd2e51128dd7d9c1334",
+        "bytes": 789965
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/master.review-2/master.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/master.review-2/master.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/master.review-2/master.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 3429,
+      "visualReviewRecommendation": {
+        "action": "inspect-route-readability",
+        "signals": {
+          "resolvedCrossovers": 5,
+          "routesOverSuggestedBends": 2
+        },
+        "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+        "affectedRoutes": {
+          "crossings": [
+            {
+              "left": {
+                "id": "manager-to-attempt",
+                "from": "manager",
+                "to": "attempt",
+                "label": "dispatch",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "right": {
+                "id": "control-to-admit",
+                "from": "control",
+                "to": "admit",
+                "label": "live gate update",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "point": [
+                532.0499999999996,
+                875
+              ]
+            },
+            {
+              "left": {
+                "id": "attempt-to-winner",
+                "from": "attempt",
+                "to": "winner",
+                "label": "OnDone",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "right": {
+                "id": "attempt-to-observe",
+                "from": "attempt",
+                "to": "observe",
+                "label": "per-attempt",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "point": [
+                658,
+                811
+              ],
+              "sharedNode": "attempt"
+            },
+            {
+              "left": {
+                "id": "attempt-to-winner",
+                "from": "attempt",
+                "to": "winner",
+                "label": "OnDone",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "right": {
+                "id": "snapshot-to-select",
+                "from": "snapshot",
+                "to": "select",
+                "label": "read",
+                "collectionIndex": 20,
+                "artifactIndex": 21
+              },
+              "point": [
+                658,
+                1041.5
+              ]
+            },
+            {
+              "left": {
+                "id": "attempt-to-winner",
+                "from": "attempt",
+                "to": "winner",
+                "label": "OnDone",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "right": {
+                "id": "control-to-admit",
+                "from": "control",
+                "to": "admit",
+                "label": "live gate update",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "point": [
+                658,
+                875
+              ]
+            },
+            {
+              "left": {
+                "id": "winner-to-control",
+                "from": "winner",
+                "to": "control",
+                "label": "logical outcome",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "right": {
+                "id": "snapshot-to-select",
+                "from": "snapshot",
+                "to": "select",
+                "label": "read",
+                "collectionIndex": 20,
+                "artifactIndex": 21
+              },
+              "point": [
+                925,
+                1198
+              ]
+            }
+          ],
+          "detours": [
+            {
+              "relationship": {
+                "id": "snapshot-to-select",
+                "from": "snapshot",
+                "to": "select",
+                "label": "read",
+                "collectionIndex": 20,
+                "artifactIndex": 21
+              },
+              "bends": 4,
+              "stretch": 1
+            },
+            {
+              "relationship": {
+                "id": "control-to-admit",
+                "from": "control",
+                "to": "admit",
+                "label": "live gate update",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "bends": 4,
+              "stretch": 1
+            }
+          ],
+          "truncated": false
+        },
+        "hints": [
+          "manager \u2192 attempt crosses control \u2192 admit: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+          "attempt \u2192 winner and attempt \u2192 observe cross next to attempt: move node winner or observe so the two reach attempt from different sides (for example one level with it, one directly above or below it).",
+          "attempt \u2192 winner crosses snapshot \u2192 select: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+          "attempt \u2192 winner crosses control \u2192 admit: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+          "winner \u2192 control crosses snapshot \u2192 select: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+          "snapshot \u2192 select needs 4 bends: move node snapshot or select so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+          "control \u2192 admit needs 4 bends: move node control or admit so they share a row or column with matching centers, or sit diagonally with a clear corner."
+        ],
+        "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "sequence",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/normal.json",
+        "sha256": "3e1a290188c61dd35bc138bfc0b78e38e0d4b6577b5c916ba53e88706e43073d",
+        "bytes": 4848
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/normal.html",
+        "sha256": "0b8be4e86e0bb0291fba0d956b9b0cac968bf4966e960dfd788ebb50e85932b3",
+        "bytes": 761035
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/normal.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/normal.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/normal.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 3244
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/admission.json",
+        "sha256": "6615e7bfa408dde9b47ecd90fd424dde1f0beccee9f9a8a93670a15f8ffb402a",
+        "bytes": 4005
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/admission.html",
+        "sha256": "4f2c5623c9ca650886527ca24af28a29e3d25de0b033a01dda2647a096520b05",
+        "bytes": 752660
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/admission.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/admission.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/admission.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 2786,
+      "visualReviewRecommendation": {
+        "action": "inspect-route-readability",
+        "signals": {
+          "routesOverSuggestedBends": 1
+        },
+        "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+        "affectedRoutes": {
+          "crossings": [],
+          "detours": [
+            {
+              "relationship": {
+                "id": "remaining-to-feasible",
+                "from": "remaining",
+                "to": "feasible",
+                "label": "",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "bends": 3,
+              "stretch": 1
+            }
+          ],
+          "truncated": false
+        },
+        "hints": [
+          "remaining \u2192 feasible needs 3 bends: move node remaining or feasible so they share a row or column with matching centers, or sit diagonally with a clear corner."
+        ],
+        "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/controller.json",
+        "sha256": "8b667933c743c030d52c315fb0e7a6396903e19b9c38e0d83f89f39682fc41e8",
+        "bytes": 3967
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/controller.html",
+        "sha256": "e2c606a5cdde1c6c680dcf5847413ff0edb8a5fe5611b4e63a06164f942a7570",
+        "bytes": 752070
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/controller.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/controller.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/controller.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 1949
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/routing.json",
+        "sha256": "80802df4d2aa4f997ab0179a4f84d53c710831a71da220eb078eb4d8d0fb650f",
+        "bytes": 3984
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/routing.html",
+        "sha256": "d48af2dff4604cc3347cc93ec1f9e86a402afa8ab60ba1eeade2704c0199f9a1",
+        "bytes": 751997
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/routing.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/routing.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/routing.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 2601
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/attempts.json",
+        "sha256": "0a8b5f62b0f8a2b37f5cb0de9b4bdcaec8b04b04775ae02e307b4a0f6a456402",
+        "bytes": 4271
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/attempts.html",
+        "sha256": "464280c79755a7339d2e154c1f44b45c2d36ee399b1f9c1e4169a5efe886c822",
+        "bytes": 753212
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/attempts.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/attempts.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/attempts.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 2866,
+      "visualReviewRecommendation": {
+        "action": "inspect-route-readability",
+        "signals": {
+          "resolvedCrossovers": 3,
+          "routesOverSuggestedBends": 2
+        },
+        "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+        "affectedRoutes": {
+          "crossings": [
+            {
+              "left": {
+                "id": "manager-to-hedge",
+                "from": "manager",
+                "to": "hedge",
+                "label": "",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "right": {
+                "id": "primary-to-terminal",
+                "from": "primary",
+                "to": "terminal",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "point": [
+                690,
+                277
+              ]
+            },
+            {
+              "left": {
+                "id": "manager-to-retry",
+                "from": "manager",
+                "to": "retry",
+                "label": "",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "right": {
+                "id": "primary-to-terminal",
+                "from": "primary",
+                "to": "terminal",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "point": [
+                520,
+                277
+              ]
+            },
+            {
+              "left": {
+                "id": "hedge-to-terminal",
+                "from": "hedge",
+                "to": "terminal",
+                "label": "",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "right": {
+                "id": "retry-to-terminal",
+                "from": "retry",
+                "to": "terminal",
+                "label": "",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "point": [
+                324,
+                335
+              ],
+              "sharedNode": "terminal"
+            }
+          ],
+          "detours": [
+            {
+              "relationship": {
+                "id": "primary-to-terminal",
+                "from": "primary",
+                "to": "terminal",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "bends": 3,
+              "stretch": 1
+            },
+            {
+              "relationship": {
+                "id": "hedge-to-terminal",
+                "from": "hedge",
+                "to": "terminal",
+                "label": "",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "bends": 4,
+              "stretch": 1.166,
+              "directCorridorBlockers": [
+                {
+                  "id": "retry",
+                  "label": "Optional retry",
+                  "box": [
+                    400,
+                    280,
+                    240,
+                    82
+                  ]
+                }
+              ]
+            }
+          ],
+          "truncated": false
+        },
+        "hints": [
+          "manager \u2192 hedge crosses primary \u2192 terminal: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+          "manager \u2192 retry crosses primary \u2192 terminal: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+          "hedge \u2192 terminal and retry \u2192 terminal cross next to terminal: move node hedge or retry so the two reach terminal from different sides (for example one level with it, one directly above or below it).",
+          "primary \u2192 terminal needs 3 bends: move node primary or terminal so they share a row or column with matching centers, or sit diagonally with a clear corner."
+        ],
+        "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/idempotency.json",
+        "sha256": "89fe639f649566d65b0e3f87ddfe2ba185fc56f681881e95773dd7fe5622af45",
+        "bytes": 4028
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/idempotency.html",
+        "sha256": "da0b9a523f82c1a9444c5a0e791619b590133635f34e6ee7c08366ed779c021e",
+        "bytes": 752072
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/idempotency.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/idempotency.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/idempotency.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 2866,
+      "visualReviewRecommendation": {
+        "action": "inspect-route-readability",
+        "signals": {
+          "resolvedCrossovers": 2,
+          "routesOverSuggestedBends": 1
+        },
+        "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+        "affectedRoutes": {
+          "crossings": [
+            {
+              "left": {
+                "id": "lookup-to-no",
+                "from": "lookup",
+                "to": "no",
+                "label": "",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "right": {
+                "id": "yes-to-bounds",
+                "from": "yes",
+                "to": "bounds",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "point": [
+                690,
+                277
+              ]
+            },
+            {
+              "left": {
+                "id": "lookup-to-unknown",
+                "from": "lookup",
+                "to": "unknown",
+                "label": "",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "right": {
+                "id": "yes-to-bounds",
+                "from": "yes",
+                "to": "bounds",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "point": [
+                520,
+                277
+              ]
+            }
+          ],
+          "detours": [
+            {
+              "relationship": {
+                "id": "yes-to-bounds",
+                "from": "yes",
+                "to": "bounds",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "bends": 4,
+              "stretch": 1
+            }
+          ],
+          "truncated": false
+        },
+        "hints": [
+          "lookup \u2192 no crosses yes \u2192 bounds: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+          "lookup \u2192 unknown crosses yes \u2192 bounds: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+          "yes \u2192 bounds needs 4 bends: move node yes or bounds so they share a row or column with matching centers, or sit diagonally with a clear corner."
+        ],
+        "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/retry.json",
+        "sha256": "b232e210276b78518f2ada3998624fb112b70b980138380b1292b0ba9b4626b0",
+        "bytes": 4043
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/retry.html",
+        "sha256": "b6c423f5d8a9518a663205cc198d43ba4a281e6ac21a51ca8323c28d2503ced2",
+        "bytes": 752155
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/retry.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/retry.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/retry.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 2814
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/race.json",
+        "sha256": "678840de0047d8473e4d487fa799576de6cc773308e49f5606612e3791e26acf",
+        "bytes": 3996
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/race.html",
+        "sha256": "7e5504f55a0ae272097c6703c42a6f548d4baee3279f448058483bf6001ba427",
+        "bytes": 752717
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/race.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/race.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/race.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 2988
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/overload.json",
+        "sha256": "db7e3ea5a94b25a707defe281e9b250920a6287fcc9c554b012704632b79c57a",
+        "bytes": 4129
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/overload.html",
+        "sha256": "9461d564ca9fac67009c56e489e66c49255eb1db0273873c5b544e35074c2780",
+        "bytes": 752965
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/overload.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/overload.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/overload.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 2782,
+      "visualReviewRecommendation": {
+        "action": "inspect-route-readability",
+        "signals": {
+          "resolvedCrossovers": 1,
+          "routesOverSuggestedBends": 1
+        },
+        "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+        "affectedRoutes": {
+          "crossings": [
+            {
+              "left": {
+                "id": "budget-to-reject",
+                "from": "budget",
+                "to": "reject",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "right": {
+                "id": "gate-to-reject",
+                "from": "gate",
+                "to": "reject",
+                "label": "",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "point": [
+                350,
+                206
+              ],
+              "sharedNode": "reject"
+            }
+          ],
+          "detours": [
+            {
+              "relationship": {
+                "id": "gate-to-reject",
+                "from": "gate",
+                "to": "reject",
+                "label": "",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "bends": 3,
+              "stretch": 1
+            }
+          ],
+          "truncated": false
+        },
+        "hints": [
+          "budget \u2192 reject and gate \u2192 reject cross next to reject: move node budget or gate so the two reach reject from different sides (for example one level with it, one directly above or below it).",
+          "gate \u2192 reject needs 3 bends: move node gate or reject so they share a row or column with matching centers, or sit diagonally with a clear corner."
+        ],
+        "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/recovery.json",
+        "sha256": "e42d94e4b97aaa1f7c6db161200fcb4ef50cc7aa9f96ca0cd2273c01775efd03",
+        "bytes": 4036
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/recovery.html",
+        "sha256": "dca87c5576984953fd89b6bc082872802922a160f4f88f18dcb27fcf966166ed",
+        "bytes": 753389
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/recovery.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/recovery.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/recovery.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 2849,
+      "visualReviewRecommendation": {
+        "action": "inspect-route-readability",
+        "signals": {
+          "routesOverSuggestedBends": 1
+        },
+        "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+        "affectedRoutes": {
+          "crossings": [],
+          "detours": [
+            {
+              "relationship": {
+                "id": "healthy-to-unavailable",
+                "from": "healthy",
+                "to": "unavailable",
+                "label": "failures",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "bends": 3,
+              "stretch": 1.083,
+              "directCorridorBlockers": [
+                {
+                  "id": "degraded",
+                  "label": "Degraded",
+                  "box": [
+                    400,
+                    100,
+                    240,
+                    82
+                  ]
+                }
+              ]
+            }
+          ],
+          "truncated": false
+        },
+        "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/dependency.json",
+        "sha256": "052e289517a2249e854aeeaf81aa215730d27d4d473ff8971d21ffacbeddd95c",
+        "bytes": 3865
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/dependency.html",
+        "sha256": "c6bced8904bc4f07e2fda8d0c796a3cd5b0712b34445ed5551d958b1f1b276c4",
+        "bytes": 751718
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/dependency.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/dependency.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/dependency.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 3205
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/threads.json",
+        "sha256": "94e5203123ae89d975e31becd1d40a3b75d475f0b8da3cc0104c283b5984e84a",
+        "bytes": 4161
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/threads.html",
+        "sha256": "ad46aefcac8fb382a462802989c87b90a45b678a519667e58a7d06dcaeaeeba4",
+        "bytes": 752974
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/threads.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/threads.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/threads.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 2820
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/ownership.json",
+        "sha256": "da22d63a31017a1f461e2942e4b85b8026a59b5c2e48c84dee9a045de810c986",
+        "bytes": 4522
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/ownership.html",
+        "sha256": "1e679290aa177a9437eeee3ffafd1863f974bb116ca5e642c1d65cbe01401e51",
+        "bytes": 756458
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/ownership.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/ownership.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/ownership.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 3562
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/lab.json",
+        "sha256": "91784791b0458d14e9a0280f9c5e6e830c12fd636423f05ed54074316a2e583d",
+        "bytes": 5504
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/lab.html",
+        "sha256": "7e3b4b7a83c80563147cddec58485e28ea5d1976a87e9edd393319e7a2d92c36",
+        "bytes": 759309
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/lab.review-2/lab.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/lab.review-2/lab.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/lab.review-2/lab.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 3598,
+      "visualReviewRecommendation": {
+        "action": "inspect-route-readability",
+        "signals": {
+          "resolvedCrossovers": 3,
+          "routesOverSuggestedBends": 2
+        },
+        "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+        "affectedRoutes": {
+          "crossings": [
+            {
+              "left": {
+                "id": "router-to-a3",
+                "from": "router",
+                "to": "a3",
+                "label": "",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "right": {
+                "id": "loadgen-to-artifact",
+                "from": "loadgen",
+                "to": "artifact",
+                "label": "write",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "point": [
+                716,
+                469
+              ]
+            },
+            {
+              "left": {
+                "id": "a1-to-b",
+                "from": "a1",
+                "to": "b",
+                "label": "",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "right": {
+                "id": "fault-to-a2",
+                "from": "fault",
+                "to": "a2",
+                "label": "netem / stress",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "point": [
+                350,
+                611
+              ]
+            },
+            {
+              "left": {
+                "id": "a3-to-b",
+                "from": "a3",
+                "to": "b",
+                "label": "",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "right": {
+                "id": "loadgen-to-artifact",
+                "from": "loadgen",
+                "to": "artifact",
+                "label": "write",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "point": [
+                716,
+                483
+              ]
+            }
+          ],
+          "detours": [
+            {
+              "relationship": {
+                "id": "fault-to-a2",
+                "from": "fault",
+                "to": "a2",
+                "label": "netem / stress",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "bends": 3,
+              "stretch": 1
+            },
+            {
+              "relationship": {
+                "id": "loadgen-to-artifact",
+                "from": "loadgen",
+                "to": "artifact",
+                "label": "write",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "bends": 3,
+              "stretch": 1
+            }
+          ],
+          "truncated": false
+        },
+        "hints": [
+          "router \u2192 a3 crosses loadgen \u2192 artifact: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+          "a1 \u2192 b crosses fault \u2192 a2: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+          "a3 \u2192 b crosses loadgen \u2192 artifact: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+          "fault \u2192 a2 needs 3 bends: move node fault or a2 so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+          "loadgen \u2192 artifact needs 3 bends: move node loadgen or artifact so they share a row or column with matching centers, or sit diagonally with a clear corner."
+        ],
+        "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/loadgen.json",
+        "sha256": "74918126c0c0757d59d1b053e0983bdd2885be35bea50906575868292708edc2",
+        "bytes": 4006
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/loadgen.html",
+        "sha256": "6cee06e64365baf637eb456d028ed01e0d0aed288a5fa365437db2eb4dcc8a52",
+        "bytes": 752483
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/loadgen.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/loadgen.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/loadgen.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 2822
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/validity.json",
+        "sha256": "bff079b16f6d8f7e5f1a0fe51b83b73b415d476482a6c56909ff65ba796af228",
+        "bytes": 4077
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/validity.html",
+        "sha256": "a5dd01c8da3165c4ae87786a4a705a16a924856a57486ff38a7699f162a53b18",
+        "bytes": 752893
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/validity.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/validity.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/validity.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 2606
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/artifacts.json",
+        "sha256": "0c4e085b2801f847044b8af0959aa7e1fbe34f6437e8f37b04cf15665a4988d1",
+        "bytes": 4085
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/artifacts.html",
+        "sha256": "14569557c03bb265373f92deceb92134586e7b1b72e8148c76dc53e59ac1f246",
+        "bytes": 753403
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/artifacts.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/artifacts.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/artifacts.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 2907
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/tests.json",
+        "sha256": "b3f080932b642f97e0a5fee5f045c844c6cadffc008c1c857c5eaa4f2820ad7b",
+        "bytes": 4140
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/tests.html",
+        "sha256": "6fa98bfe79ea46db39eabcdd15d38da5600445d7a87dc646dd0ea04527ddabd0",
+        "bytes": 752980
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/tests.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/tests.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/tests.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 2805
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/evolution.json",
+        "sha256": "534276561977291b99eb1bd226cb57c323d02a45dc9dbb3b06a61d0f72e68276",
+        "bytes": 3030
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/evolution.html",
+        "sha256": "1bb7ac7a9da2074dff519e9049a3e7bd16e5a546433b2d41da25bcd3cbb51eea",
+        "bytes": 748632
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/evolution.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/evolution.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/evolution.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 2791
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/boundary.json",
+        "sha256": "be5a0c842880a26617147a8f4237e6175f27ff92b51054a967d755621e4764b4",
+        "bytes": 4113
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/boundary.html",
+        "sha256": "85b18775190a7aa47de03f70d2fda73423ee77e936d72a50baacf424ec5a2fb2",
+        "bytes": 753300
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/boundary.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/boundary.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/boundary.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 2915
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "architecture",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/connects.json",
+        "sha256": "156feb93107cebe9810cff3562cbbce56d301e2efc1307838b452316d4b5e747",
+        "bytes": 4091
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/connects.html",
+        "sha256": "6a127395a761ea62593dc0ed9129a0857f0ea103a056eb42050fd1ab2e579e2f",
+        "bytes": 753226
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/connects.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/connects.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/connects.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 2968
+    },
+    {
+      "schemaVersion": 1,
+      "ok": true,
+      "command": "finalize",
+      "status": "pass",
+      "type": "sequence",
+      "quality": "showcase",
+      "specification": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/hedge.json",
+        "sha256": "a6d4c8559d4efdb81cf95c00fa8107517856b50c94f680bebddaccf57fae15a7",
+        "bytes": 3058
+      },
+      "artifact": {
+        "path": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/hedge.html",
+        "sha256": "47414496a494f0190194a22e9e812fcbcea12e3907724634de35331b118ec0e9",
+        "bytes": 751338
+      },
+      "gates": {
+        "validate": "pass",
+        "deliver": "pass",
+        "check": "pass",
+        "browser-check": "pass"
+      },
+      "diagnostics": [],
+      "diagnosticSummary": {
+        "total": 0,
+        "shown": 0,
+        "truncated": false
+      },
+      "evidence": {
+        "receipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/hedge.finalize.json",
+        "summaryReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/hedge.finalize-summary.json",
+        "browserCheckReceipt": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/hedge.browser-check.json"
+      },
+      "update": {
+        "status": "current",
+        "installedVersion": "3.0.1",
+        "availableVersion": "3.0.1",
+        "releaseNotes": null,
+        "checkedAt": "2026-10-04T13:34:38.455Z",
+        "source": "cache",
+        "noticeRequired": false,
+        "noticeText": null
+      },
+      "visualReview": "not-requested",
+      "durationMs": 3134
+    }
+  ],
+  "perceptual_review": {
+    "status": "passed",
+    "scope": "Visual reading review of seven recommendation-bearing architecture diagrams; light 2048x1320 captures, revised master/lab dark captures, and full static master light preview. Guide top-level desktop rendering inspected. Not a fresh functional viewer interaction audit.",
+    "correction_rounds": {
+      "master": 1,
+      "lab": 1
+    },
+    "notes": [
+      "Master retains labelled dashed control crossings; request and feedback chains remain distinguishable.",
+      "Docker topology reflowed to loadgen/router -> A replicas -> B; fault/evidence branches remain distinguishable.",
+      "Other recommendation-bearing diagrams have clear branch/return relationships despite machine crossover/detour flags.",
+      "Sixteen diagrams have automated browser evidence without an additional perceptual capture review."
+    ],
+    "artifacts": {
+      "master": "dbef6da25209dafd735f1a19eb25668160f058c8d3bdffd2e51128dd7d9c1334",
+      "admission": "4f2c5623c9ca650886527ca24af28a29e3d25de0b033a01dda2647a096520b05",
+      "attempts": "464280c79755a7339d2e154c1f44b45c2d36ee399b1f9c1e4169a5efe886c822",
+      "idempotency": "da0b9a523f82c1a9444c5a0e791619b590133635f34e6ee7c08366ed779c021e",
+      "overload": "9461d564ca9fac67009c56e489e66c49255eb1db0273873c5b544e35074c2780",
+      "recovery": "dca87c5576984953fd89b6bc082872802922a160f4f88f18dcb27fcf966166ed",
+      "lab": "7e3b4b7a83c80563147cddec58485e28ea5d1976a87e9edd393319e7a2d92c36"
+    }
+  }
+}

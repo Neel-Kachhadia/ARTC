@@ -1,0 +1,117 @@
+[
+  {
+    "slug": "master",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/candidate.json"
+  },
+  {
+    "slug": "normal",
+    "type": "sequence",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/normal.json"
+  },
+  {
+    "slug": "admission",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/admission.json"
+  },
+  {
+    "slug": "controller",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/controller.json"
+  },
+  {
+    "slug": "routing",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/routing.json"
+  },
+  {
+    "slug": "attempts",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/attempts.json"
+  },
+  {
+    "slug": "idempotency",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/idempotency.json"
+  },
+  {
+    "slug": "retry",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/retry.json"
+  },
+  {
+    "slug": "race",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/race.json"
+  },
+  {
+    "slug": "overload",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/overload.json"
+  },
+  {
+    "slug": "recovery",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/recovery.json"
+  },
+  {
+    "slug": "dependency",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/dependency.json"
+  },
+  {
+    "slug": "threads",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/threads.json"
+  },
+  {
+    "slug": "ownership",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/ownership.json"
+  },
+  {
+    "slug": "lab",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/lab.json"
+  },
+  {
+    "slug": "loadgen",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/loadgen.json"
+  },
+  {
+    "slug": "validity",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/validity.json"
+  },
+  {
+    "slug": "artifacts",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/artifacts.json"
+  },
+  {
+    "slug": "tests",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/tests.json"
+  },
+  {
+    "slug": "evolution",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/evolution.json"
+  },
+  {
+    "slug": "boundary",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/boundary.json"
+  },
+  {
+    "slug": "connects",
+    "type": "architecture",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/connects.json"
+  },
+  {
+    "slug": "hedge",
+    "type": "sequence",
+    "candidate": ".archify/architecture-artc-complete-20261004-185559/hedge.json"
+  }
+]

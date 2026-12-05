@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Compose fault laboratory",
+    "subtitle": "Compose default bridge network; internal ports; verified container faults",
+    "output": ".archify/architecture-artc-complete-20261004-185559/lab.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "repository": {
+      "url": "https://github.com/Neel-Kachhadia/ARTC",
+      "provider": "github",
+      "revision": "e883eb666b822cf8d48431dd29e30205979f6b1c"
+    },
+    "legend": {
+      "entries": {
+        "backend": {
+          "label": "Request / backend"
+        },
+        "security": {
+          "label": "Admission / safety"
+        },
+        "database": {
+          "label": "Control state"
+        },
+        "messagebus": {
+          "label": "Evidence"
+        },
+        "external": {
+          "label": "Client / lab"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "loadgen",
+      "type": "external",
+      "label": "loadgen : tools profile",
+      "sublabel": "/artifacts bind mount",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "lab/compose.yaml",
+          "line": 144
+        }
+      ],
+      "pos": [
+        400,
+        70
+      ]
+    },
+    {
+      "id": "router",
+      "type": "backend",
+      "label": "router :50050",
+      "sublabel": "Health check; 1 CPU quota",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "lab/compose.yaml",
+          "line": 76
+        }
+      ],
+      "pos": [
+        400,
+        235
+      ]
+    },
+    {
+      "id": "a1",
+      "type": "backend",
+      "label": "a1 :50051",
+      "sublabel": "A1; NET_ADMIN",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "lab/compose.yaml",
+          "line": 19
+        }
+      ],
+      "pos": [
+        60,
+        435
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "backend",
+      "label": "a2 :50051",
+      "sublabel": "A2; NET_ADMIN",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "lab/compose.yaml",
+          "line": 38
+        }
+      ],
+      "pos": [
+        400,
+        435
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "backend",
+      "label": "a3 :50051",
+      "sublabel": "A3; NET_ADMIN",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "lab/compose.yaml",
+          "line": 57
+        }
+      ],
+      "pos": [
+        740,
+        435
+      ]
+    },
+    {
+      "id": "b",
+      "type": "backend",
+      "label": "service-b :50052",
+      "sublabel": "Shared dependency",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "lab/compose.yaml",
+          "line": 4
+        }
+      ],
+      "pos": [
+        400,
+        635
+      ]
+    },
+    {
+      "id": "fault",
+      "type": "security",
+      "label": "Scoped fault runner",
+      "sublabel": "Labels verified; A2 eth0",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "lab/run_phase4_chaos.sh",
+          "line": 92
+        }
+      ],
+      "pos": [
+        60,
+        635
+      ]
+    },
+    {
+      "id": "artifact",
+      "type": "messagebus",
+      "label": "Host artifacts/runs",
+      "sublabel": "Logs; manifests; samples",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "lab/compose.yaml",
+          "line": 206
+        }
+      ],
+      "pos": [
+        740,
+        635
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "loadgen-to-router",
+      "from": "loadgen",
+      "to": "router",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "router-to-a1",
+      "from": "router",
+      "to": "a1",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "router-to-a2",
+      "from": "router",
+      "to": "a2",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "router-to-a3",
+      "from": "router",
+      "to": "a3",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "a1-to-b",
+      "from": "a1",
+      "to": "b",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "a2-to-b",
+      "from": "a2",
+      "to": "b",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "a3-to-b",
+      "from": "a3",
+      "to": "b",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "fault-to-a2",
+      "from": "fault",
+      "to": "a2",
+      "label": "netem / stress",
+      "variant": "default"
+    },
+    {
+      "id": "loadgen-to-artifact",
+      "from": "loadgen",
+      "to": "artifact",
+      "label": "write",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Trace this diagram",
+      "items": [
+        "Click a component for frozen source references.",
+        "See the corresponding guide section for decisions, tests and evidence."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Fault scope and cleanup",
+      "items": [
+        "A2 root eth0 egress: netem delay/loss and stress-ng; Compose-identified pause, kill and restart targets.",
+        "B configuration/recreation injects shared dependency slowness; router restart tests interruption.",
+        "Health RPCs gate startup; artifact mount preserves run records; cleanup is verified."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,622 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ARTC \u2014 complete runtime system",
+    "subtitle": "Current implementation; conceptual topology",
+    "output": ".archify/architecture-artc-complete-20261004-185559/master.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "repository": {
+      "url": "https://github.com/Neel-Kachhadia/ARTC",
+      "provider": "github",
+      "revision": "e883eb666b822cf8d48431dd29e30205979f6b1c"
+    },
+    "legend": {
+      "entries": {
+        "backend": {
+          "label": "Request / backend"
+        },
+        "security": {
+          "label": "Admission / safety"
+        },
+        "database": {
+          "label": "Control state"
+        },
+        "messagebus": {
+          "label": "Evidence"
+        },
+        "external": {
+          "label": "Client / lab"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Client / loadgen",
+      "sublabel": "Unary Execute + deadline",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/bench/loadgen_main.cc",
+          "line": 1
+        }
+      ],
+      "pos": [
+        53,
+        90
+      ]
+    },
+    {
+      "id": "arrival",
+      "type": "backend",
+      "label": "Request arrival",
+      "sublabel": "Validate; own server reactor",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 2093
+        }
+      ],
+      "pos": [
+        53,
+        260
+      ]
+    },
+    {
+      "id": "context",
+      "type": "security",
+      "label": "RequestContext",
+      "sublabel": "Monotonic remaining budget",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/control/phase2.cc",
+          "line": 105
+        }
+      ],
+      "pos": [
+        53,
+        430
+      ]
+    },
+    {
+      "id": "feasible",
+      "type": "security",
+      "label": "Deadline feasibility",
+      "sublabel": "Service estimate + margin",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/control/phase2.cc",
+          "line": 261
+        }
+      ],
+      "pos": [
+        53,
+        600
+      ]
+    },
+    {
+      "id": "admit",
+      "type": "security",
+      "label": "Logical admission",
+      "sublabel": "One RAII permit; fail fast",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/control/phase2.cc",
+          "line": 229
+        }
+      ],
+      "pos": [
+        53,
+        770
+      ]
+    },
+    {
+      "id": "select",
+      "type": "database",
+      "label": "Replica selection",
+      "sublabel": "Snapshot + live inflight",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/control/phase2.cc",
+          "line": 352
+        }
+      ],
+      "pos": [
+        53,
+        940
+      ]
+    },
+    {
+      "id": "manager",
+      "type": "backend",
+      "label": "AttemptManager",
+      "sublabel": "Primary / hedge / retry",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 767
+        }
+      ],
+      "pos": [
+        414,
+        940
+      ]
+    },
+    {
+      "id": "attempt",
+      "type": "backend",
+      "label": "Backend attempts",
+      "sublabel": "At most 2 active / 3 total",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1574
+        }
+      ],
+      "pos": [
+        414,
+        770
+      ]
+    },
+    {
+      "id": "a1",
+      "type": "backend",
+      "label": "A1",
+      "sublabel": "Service A replica",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "lab/compose.yaml",
+          "line": 19
+        }
+      ],
+      "pos": [
+        326,
+        560
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "backend",
+      "label": "A2",
+      "sublabel": "Service A replica",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "lab/compose.yaml",
+          "line": 38
+        }
+      ],
+      "pos": [
+        581,
+        560
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "backend",
+      "label": "A3",
+      "sublabel": "Service A replica",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "lab/compose.yaml",
+          "line": 57
+        }
+      ],
+      "pos": [
+        836,
+        560
+      ]
+    },
+    {
+      "id": "b",
+      "type": "backend",
+      "label": "Service B",
+      "sublabel": "Optional shared dependency",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1973
+        }
+      ],
+      "pos": [
+        581,
+        370
+      ]
+    },
+    {
+      "id": "winner",
+      "type": "backend",
+      "label": "Logical completion",
+      "sublabel": "First valid success; cancel losers",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1723
+        }
+      ],
+      "pos": [
+        414,
+        1150
+      ]
+    },
+    {
+      "id": "reply",
+      "type": "backend",
+      "label": "One client result",
+      "sublabel": "Trailers; Finish once",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1823
+        }
+      ],
+      "pos": [
+        53,
+        1150
+      ]
+    },
+    {
+      "id": "observe",
+      "type": "database",
+      "label": "Attempt observations",
+      "sublabel": "Latency / errors / censoring",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 885
+        }
+      ],
+      "pos": [
+        950,
+        770
+      ]
+    },
+    {
+      "id": "replica",
+      "type": "database",
+      "label": "ReplicaState",
+      "sublabel": "Bounded samples + health",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/routing/selector.cc",
+          "line": 19
+        }
+      ],
+      "pos": [
+        950,
+        940
+      ]
+    },
+    {
+      "id": "control",
+      "type": "database",
+      "label": "Phase2Controller",
+      "sublabel": "Health + AIMD tick",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/control/phase2.cc",
+          "line": 607
+        }
+      ],
+      "pos": [
+        950,
+        1150
+      ]
+    },
+    {
+      "id": "snapshot",
+      "type": "database",
+      "label": "Published snapshot",
+      "sublabel": "Immutable; versioned",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/control/phase2.cc",
+          "line": 810
+        }
+      ],
+      "pos": [
+        950,
+        1330
+      ]
+    },
+    {
+      "id": "evidence",
+      "type": "messagebus",
+      "label": "Metrics / artifacts",
+      "sublabel": "Trailers; HDR; shutdown text",
+      "size": [
+        220,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/bench/loadgen_main.cc",
+          "line": 722
+        }
+      ],
+      "pos": [
+        414,
+        1330
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "client-to-arrival",
+      "from": "client",
+      "to": "arrival",
+      "label": "Execute",
+      "variant": "emphasis"
+    },
+    {
+      "id": "arrival-to-context",
+      "from": "arrival",
+      "to": "context",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "context-to-feasible",
+      "from": "context",
+      "to": "feasible",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "feasible-to-admit",
+      "from": "feasible",
+      "to": "admit",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "admit-to-select",
+      "from": "admit",
+      "to": "select",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "select-to-manager",
+      "from": "select",
+      "to": "manager",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "manager-to-attempt",
+      "from": "manager",
+      "to": "attempt",
+      "label": "dispatch",
+      "variant": "emphasis"
+    },
+    {
+      "id": "attempt-to-a1",
+      "from": "attempt",
+      "to": "a1",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "attempt-to-a2",
+      "from": "attempt",
+      "to": "a2",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "attempt-to-a3",
+      "from": "attempt",
+      "to": "a3",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "a1-to-b",
+      "from": "a1",
+      "to": "b",
+      "label": "optional",
+      "variant": "default"
+    },
+    {
+      "id": "a2-to-b",
+      "from": "a2",
+      "to": "b",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "a3-to-b",
+      "from": "a3",
+      "to": "b",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "attempt-to-winner",
+      "from": "attempt",
+      "to": "winner",
+      "label": "OnDone",
+      "variant": "default"
+    },
+    {
+      "id": "winner-to-reply",
+      "from": "winner",
+      "to": "reply",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "winner-to-control",
+      "from": "winner",
+      "to": "control",
+      "label": "logical outcome",
+      "variant": "dashed"
+    },
+    {
+      "id": "attempt-to-observe",
+      "from": "attempt",
+      "to": "observe",
+      "label": "per-attempt",
+      "variant": "dashed"
+    },
+    {
+      "id": "observe-to-replica",
+      "from": "observe",
+      "to": "replica",
+      "label": "record",
+      "variant": "dashed"
+    },
+    {
+      "id": "replica-to-control",
+      "from": "replica",
+      "to": "control",
+      "label": "tick samples",
+      "variant": "dashed"
+    },
+    {
+      "id": "control-to-snapshot",
+      "from": "control",
+      "to": "snapshot",
+      "label": "publish",
+      "variant": "dashed"
+    },
+    {
+      "id": "snapshot-to-select",
+      "from": "snapshot",
+      "to": "select",
+      "label": "read",
+      "variant": "dashed"
+    },
+    {
+      "id": "control-to-admit",
+      "from": "control",
+      "to": "admit",
+      "label": "live gate update",
+      "variant": "dashed"
+    },
+    {
+      "id": "reply-to-evidence",
+      "from": "reply",
+      "to": "evidence",
+      "label": "trailers",
+      "variant": "dashed"
+    },
+    {
+      "id": "snapshot-to-evidence",
+      "from": "snapshot",
+      "to": "evidence",
+      "label": "sample",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Read the request column",
+      "items": [
+        "Admission is fail fast: no router queue.",
+        "Selector reserves one replica lease per attempt."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Completion and feedback",
+      "items": [
+        "Logical result can precede loser accounting.",
+        "Permit releases only when terminal and active attempts reach zero."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Mode matters",
+      "items": [
+        "This expands artc_adaptive capabilities.",
+        "Compose defaults to round_robin with speculation disabled."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Control ownership",
+      "items": [
+        "Attempt observations update ReplicaState directly; logical completion updates controller goodput/deadline counters.",
+        "Controller tick updates the live AdmissionGate and separately publishes the immutable snapshot.",
+        "Full adaptive pipeline is opt-in; Compose defaults round robin and one non-idempotent primary."
+      ]
+    }
+  ]
+}

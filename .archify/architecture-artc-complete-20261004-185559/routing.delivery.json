@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6425f09b-bde8-49f8-b3d0-1c9508cae7e9",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/routing.json",
+  "output": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/routing.html",
+  "specification": {
+    "sha256": "80802df4d2aa4f997ab0179a4f84d53c710831a71da220eb078eb4d8d0fb650f",
+    "bytes": 3984
+  },
+  "artifact": {
+    "sha256": "d48af2dff4604cc3347cc93ec1f9e86a402afa8ab60ba1eeade2704c0199f9a1",
+    "bytes": 751997
+  }
+}

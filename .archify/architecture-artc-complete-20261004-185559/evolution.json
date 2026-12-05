@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Phase 1 to Phase 4",
+    "subtitle": "Current implementation; conceptual topology",
+    "output": ".archify/architecture-artc-complete-20261004-185559/evolution.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "repository": {
+      "url": "https://github.com/Neel-Kachhadia/ARTC",
+      "provider": "github",
+      "revision": "e883eb666b822cf8d48431dd29e30205979f6b1c"
+    },
+    "legend": {
+      "entries": {
+        "backend": {
+          "label": "Request / backend"
+        },
+        "security": {
+          "label": "Admission / safety"
+        },
+        "database": {
+          "label": "Control state"
+        },
+        "messagebus": {
+          "label": "Evidence"
+        },
+        "external": {
+          "label": "Client / lab"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "p1",
+      "type": "backend",
+      "label": "Phase 1",
+      "sublabel": "RPC + fault lab + open loop",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "docs/architecture/ADR-001_PINNED_GRPC_DEPENDENCIES.md",
+          "line": 1
+        }
+      ],
+      "pos": [
+        60,
+        100
+      ]
+    },
+    {
+      "id": "p2",
+      "type": "database",
+      "label": "Phase 2",
+      "sublabel": "Adaptive selector / AIMD / gate",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "docs/architecture/ADR-002_PHASE2_ADAPTIVE_CONTROL.md",
+          "line": 1
+        }
+      ],
+      "pos": [
+        400,
+        100
+      ]
+    },
+    {
+      "id": "p3",
+      "type": "security",
+      "label": "Phase 3",
+      "sublabel": "Bounded attempts + idempotency",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "docs/architecture/ADR-003_ATTEMPT_MANAGEMENT.md",
+          "line": 1
+        }
+      ],
+      "pos": [
+        740,
+        100
+      ]
+    },
+    {
+      "id": "p4",
+      "type": "messagebus",
+      "label": "Phase 4",
+      "sublabel": "Hardening / scoped validation",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "docs/architecture/15_PRODUCTION_READINESS_REVIEW.md",
+          "line": 1
+        }
+      ],
+      "pos": [
+        740,
+        280
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "p1-to-p2",
+      "from": "p1",
+      "to": "p2",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "p2-to-p3",
+      "from": "p2",
+      "to": "p3",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "p3-to-p4",
+      "from": "p3",
+      "to": "p4",
+      "label": "",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Trace this diagram",
+      "items": [
+        "Click a component for frozen source references.",
+        "See the corresponding guide section for decisions, tests and evidence."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "14cd416d-ef8c-46df-a8e5-a53482b9c229",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/admission.json",
+  "output": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/admission.html",
+  "specification": {
+    "sha256": "6615e7bfa408dde9b47ecd90fd424dde1f0beccee9f9a8a93670a15f8ffb402a",
+    "bytes": 4005
+  },
+  "artifact": {
+    "sha256": "4f2c5623c9ca650886527ca24af28a29e3d25de0b033a01dda2647a096520b05",
+    "bytes": 752660
+  }
+}

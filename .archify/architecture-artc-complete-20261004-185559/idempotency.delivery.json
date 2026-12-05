@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "53d314f9-be31-4f41-818a-2866417d56be",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/idempotency.json",
+  "output": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/idempotency.html",
+  "specification": {
+    "sha256": "89fe639f649566d65b0e3f87ddfe2ba185fc56f681881e95773dd7fe5622af45",
+    "bytes": 4028
+  },
+  "artifact": {
+    "sha256": "da0b9a523f82c1a9444c5a0e791619b590133635f34e6ee7c08366ed779c021e",
+    "bytes": 752072
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Near-simultaneous completion events",
+    "subtitle": "Current implementation; conceptual topology",
+    "output": ".archify/architecture-artc-complete-20261004-185559/race.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "repository": {
+      "url": "https://github.com/Neel-Kachhadia/ARTC",
+      "provider": "github",
+      "revision": "e883eb666b822cf8d48431dd29e30205979f6b1c"
+    },
+    "legend": {
+      "entries": {
+        "backend": {
+          "label": "Request / backend"
+        },
+        "security": {
+          "label": "Admission / safety"
+        },
+        "database": {
+          "label": "Control state"
+        },
+        "messagebus": {
+          "label": "Evidence"
+        },
+        "external": {
+          "label": "Client / lab"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "events",
+      "type": "external",
+      "label": "Concurrent events",
+      "sublabel": "Primary; hedge; timer; cancel",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "tests/integration/attempt_management_test.cc",
+          "line": 1783
+        }
+      ],
+      "pos": [
+        60,
+        100
+      ]
+    },
+    {
+      "id": "mutex",
+      "type": "security",
+      "label": "Manager mutex",
+      "sublabel": "Serializes state transitions",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1723
+        }
+      ],
+      "pos": [
+        400,
+        100
+      ]
+    },
+    {
+      "id": "state",
+      "type": "security",
+      "label": "Active -> Completed",
+      "sublabel": "Only the first can transition",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 985
+        }
+      ],
+      "pos": [
+        740,
+        100
+      ]
+    },
+    {
+      "id": "plan",
+      "type": "backend",
+      "label": "CompletionPlan",
+      "sublabel": "Cancel / Finish outside lock",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1022
+        }
+      ],
+      "pos": [
+        740,
+        280
+      ]
+    },
+    {
+      "id": "once",
+      "type": "security",
+      "label": "Atomic Finish guard",
+      "sublabel": "compare_exchange_strong",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 177
+        }
+      ],
+      "pos": [
+        400,
+        280
+      ]
+    },
+    {
+      "id": "late",
+      "type": "database",
+      "label": "Late backend callbacks",
+      "sublabel": "Account; release; cannot win",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 885
+        }
+      ],
+      "pos": [
+        60,
+        280
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "events-to-mutex",
+      "from": "events",
+      "to": "mutex",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "mutex-to-state",
+      "from": "mutex",
+      "to": "state",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "state-to-plan",
+      "from": "state",
+      "to": "plan",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "plan-to-once",
+      "from": "plan",
+      "to": "once",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "state-to-late",
+      "from": "state",
+      "to": "late",
+      "label": "",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Trace this diagram",
+      "items": [
+        "Click a component for frozen source references.",
+        "See the corresponding guide section for decisions, tests and evidence."
+      ]
+    }
+  ]
+}

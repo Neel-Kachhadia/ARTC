@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Runtime-to-retained-evidence pipeline",
+    "subtitle": "Current implementation; conceptual topology",
+    "output": ".archify/architecture-artc-complete-20261004-185559/artifacts.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "repository": {
+      "url": "https://github.com/Neel-Kachhadia/ARTC",
+      "provider": "github",
+      "revision": "e883eb666b822cf8d48431dd29e30205979f6b1c"
+    },
+    "legend": {
+      "entries": {
+        "backend": {
+          "label": "Request / backend"
+        },
+        "security": {
+          "label": "Admission / safety"
+        },
+        "database": {
+          "label": "Control state"
+        },
+        "messagebus": {
+          "label": "Evidence"
+        },
+        "external": {
+          "label": "Client / lab"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "router",
+      "type": "backend",
+      "label": "Router / controller",
+      "sublabel": "Trailers + shutdown counters",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 2031
+        }
+      ],
+      "pos": [
+        60,
+        100
+      ]
+    },
+    {
+      "id": "generator",
+      "type": "backend",
+      "label": "Load generator",
+      "sublabel": "Manifest; HDR; sampled decisions",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/bench/loadgen_main.cc",
+          "line": 722
+        }
+      ],
+      "pos": [
+        400,
+        100
+      ]
+    },
+    {
+      "id": "lab",
+      "type": "external",
+      "label": "Fault / resource runner",
+      "sublabel": "Events; proc; docker samples",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "lab/run_phase2_soak.sh",
+          "line": 252
+        }
+      ],
+      "pos": [
+        740,
+        100
+      ]
+    },
+    {
+      "id": "runs",
+      "type": "messagebus",
+      "label": "artifacts/runs/run-id",
+      "sublabel": "Raw working evidence",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "lab/run_phase3_gates.sh",
+          "line": 20
+        }
+      ],
+      "pos": [
+        740,
+        280
+      ]
+    },
+    {
+      "id": "validate",
+      "type": "security",
+      "label": "Artifact validation",
+      "sublabel": "Integrity + scoped interpretation",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "lab/validate_artifacts.py",
+          "line": 18
+        }
+      ],
+      "pos": [
+        400,
+        280
+      ]
+    },
+    {
+      "id": "retained",
+      "type": "messagebus",
+      "label": "evidence/phase4",
+      "sublabel": "Selected checked-in record",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "docs/architecture/15_PRODUCTION_READINESS_REVIEW.md",
+          "line": 1
+        }
+      ],
+      "pos": [
+        60,
+        280
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "router-to-generator",
+      "from": "router",
+      "to": "generator",
+      "label": "trailers",
+      "variant": "default"
+    },
+    {
+      "id": "generator-to-runs",
+      "from": "generator",
+      "to": "runs",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "lab-to-runs",
+      "from": "lab",
+      "to": "runs",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "runs-to-validate",
+      "from": "runs",
+      "to": "validate",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "validate-to-retained",
+      "from": "validate",
+      "to": "retained",
+      "label": "",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Trace this diagram",
+      "items": [
+        "Click a component for frozen source references.",
+        "See the corresponding guide section for decisions, tests and evidence."
+      ]
+    }
+  ]
+}

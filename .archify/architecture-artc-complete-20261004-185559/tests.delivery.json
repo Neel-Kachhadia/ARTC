@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2c046b74-a827-447e-9f82-a614606a412b",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/tests.json",
+  "output": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/tests.html",
+  "specification": {
+    "sha256": "b3f080932b642f97e0a5fee5f045c844c6cadffc008c1c857c5eaa4f2820ad7b",
+    "bytes": 4140
+  },
+  "artifact": {
+    "sha256": "6fa98bfe79ea46db39eabcdd15d38da5600445d7a87dc646dd0ea04527ddabd0",
+    "bytes": 752980
+  }
+}

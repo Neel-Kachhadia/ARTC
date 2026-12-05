@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "One healthy unary request",
+    "subtitle": "Successful single attempt; dependency enabled; controller mode",
+    "output": ".archify/architecture-artc-complete-20261004-185559/normal.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "column_fit": "spread",
+    "viewBox": [
+      1700,
+      1030
+    ],
+    "repository": {
+      "url": "https://github.com/Neel-Kachhadia/ARTC",
+      "provider": "github",
+      "revision": "e883eb666b822cf8d48431dd29e30205979f6b1c"
+    }
+  },
+  "participants": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Client",
+      "sources": [
+        {
+          "path": "src/bench/loadgen_main.cc",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "router",
+      "type": "backend",
+      "label": "Router",
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 2093
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "security",
+      "label": "Admission",
+      "sources": [
+        {
+          "path": "src/control/phase2.cc",
+          "line": 229
+        }
+      ]
+    },
+    {
+      "id": "selector",
+      "type": "database",
+      "label": "Selector",
+      "sources": [
+        {
+          "path": "src/control/phase2.cc",
+          "line": 352
+        }
+      ]
+    },
+    {
+      "id": "manager",
+      "type": "backend",
+      "label": "Attempts",
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 767
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "type": "backend",
+      "label": "Service A",
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 263
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "type": "backend",
+      "label": "Service B",
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 220
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "type": "database",
+      "label": "ReplicaState",
+      "sources": [
+        {
+          "path": "src/routing/selector.cc",
+          "line": 19
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "step-0",
+      "from": "client",
+      "to": "router",
+      "y": 180,
+      "label": "Execute + caller deadline",
+      "variant": "emphasis"
+    },
+    {
+      "id": "step-1",
+      "from": "router",
+      "to": "gate",
+      "y": 237,
+      "label": "Budget fits; acquire permit",
+      "variant": "security"
+    },
+    {
+      "id": "step-2",
+      "from": "gate",
+      "to": "router",
+      "y": 294,
+      "label": "One permit",
+      "variant": "return"
+    },
+    {
+      "id": "step-3",
+      "from": "router",
+      "to": "selector",
+      "y": 351,
+      "label": "Read snapshot; reserve replica",
+      "variant": "default"
+    },
+    {
+      "id": "step-4",
+      "from": "selector",
+      "to": "router",
+      "y": 408,
+      "label": "ReplicaLease",
+      "variant": "return"
+    },
+    {
+      "id": "step-5",
+      "from": "router",
+      "to": "manager",
+      "y": 465,
+      "label": "Bind logical request; start",
+      "variant": "default"
+    },
+    {
+      "id": "step-6",
+      "from": "manager",
+      "to": "a",
+      "y": 522,
+      "label": "Primary Execute; remaining deadline",
+      "variant": "emphasis"
+    },
+    {
+      "id": "step-7",
+      "from": "a",
+      "to": "b",
+      "y": 579,
+      "label": "Execute if invoke_dependency",
+      "variant": "default"
+    },
+    {
+      "id": "step-8",
+      "from": "b",
+      "to": "a",
+      "y": 636,
+      "label": "Alarm work completes; OK",
+      "variant": "return"
+    },
+    {
+      "id": "step-9",
+      "from": "a",
+      "to": "manager",
+      "y": 693,
+      "label": "Own work then response",
+      "variant": "return"
+    },
+    {
+      "id": "step-10",
+      "from": "manager",
+      "to": "state",
+      "y": 750,
+      "label": "Account attempt; latency / outcome",
+      "variant": "dashed"
+    },
+    {
+      "id": "step-11",
+      "from": "manager",
+      "to": "router",
+      "y": 807,
+      "label": "Sole terminal result",
+      "variant": "return"
+    },
+    {
+      "id": "step-12",
+      "from": "router",
+      "to": "client",
+      "y": 864,
+      "label": "OK + response + trailers",
+      "variant": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Ordering boundary",
+      "items": [
+        "The exact terminal state is chosen inside backend_done.",
+        "Observation and execute_plan run after the manager lock."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Feedback is subsequent",
+      "items": [
+        "Controller observes in memory, then ticks in its jthread.",
+        "The client does not wait for the next controller snapshot."
+      ]
+    }
+  ]
+}

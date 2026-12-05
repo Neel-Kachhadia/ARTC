@@ -1,0 +1,11 @@
+{
+  "source_files": 258,
+  "source_bytes": 1703033,
+  "sections": 27,
+  "diagrams": 23,
+  "retained_manifests": 40,
+  "guide_words": 11451,
+  "broken_local_links": [],
+  "application_tests_run": false,
+  "fresh_benchmarks_run": false
+}

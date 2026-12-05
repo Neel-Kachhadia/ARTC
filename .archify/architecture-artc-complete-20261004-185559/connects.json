@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "How everything connects",
+    "subtitle": "Current implementation; conceptual topology",
+    "output": ".archify/architecture-artc-complete-20261004-185559/connects.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "repository": {
+      "url": "https://github.com/Neel-Kachhadia/ARTC",
+      "provider": "github",
+      "revision": "e883eb666b822cf8d48431dd29e30205979f6b1c"
+    },
+    "legend": {
+      "entries": {
+        "backend": {
+          "label": "Request / backend"
+        },
+        "security": {
+          "label": "Admission / safety"
+        },
+        "database": {
+          "label": "Control state"
+        },
+        "messagebus": {
+          "label": "Evidence"
+        },
+        "external": {
+          "label": "Client / lab"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "intent",
+      "type": "external",
+      "label": "Client intent",
+      "sublabel": "One RPC; deadline; method",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "proto/traffic.proto",
+          "line": 1
+        }
+      ],
+      "pos": [
+        60,
+        100
+      ]
+    },
+    {
+      "id": "protection",
+      "type": "security",
+      "label": "Protect useful work",
+      "sublabel": "Deadline gate + concurrency",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/control/phase2.cc",
+          "line": 261
+        }
+      ],
+      "pos": [
+        400,
+        100
+      ]
+    },
+    {
+      "id": "selection",
+      "type": "backend",
+      "label": "Select + execute",
+      "sublabel": "Score; primary; bounded extras",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 767
+        }
+      ],
+      "pos": [
+        740,
+        100
+      ]
+    },
+    {
+      "id": "completion",
+      "type": "security",
+      "label": "Complete once",
+      "sublabel": "Cancel losers; account drains",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1723
+        }
+      ],
+      "pos": [
+        740,
+        280
+      ]
+    },
+    {
+      "id": "learning",
+      "type": "database",
+      "label": "Learn from attempts",
+      "sublabel": "Replica observations -> tick",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/control/phase2.cc",
+          "line": 607
+        }
+      ],
+      "pos": [
+        400,
+        280
+      ]
+    },
+    {
+      "id": "evidence",
+      "type": "messagebus",
+      "label": "Check what happened",
+      "sublabel": "Artifacts; tests; claim limits",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "docs/architecture/12_TRACEABILITY_MATRIX.md",
+          "line": 1
+        }
+      ],
+      "pos": [
+        60,
+        280
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "intent-to-protection",
+      "from": "intent",
+      "to": "protection",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "protection-to-selection",
+      "from": "protection",
+      "to": "selection",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "selection-to-completion",
+      "from": "selection",
+      "to": "completion",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "completion-to-learning",
+      "from": "completion",
+      "to": "learning",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "learning-to-evidence",
+      "from": "learning",
+      "to": "evidence",
+      "label": "",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Trace this diagram",
+      "items": [
+        "Click a component for frozen source references.",
+        "See the corresponding guide section for decisions, tests and evidence."
+      ]
+    }
+  ]
+}

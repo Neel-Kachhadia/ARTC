@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Shared dependency failure",
+    "subtitle": "Current implementation; conceptual topology",
+    "output": ".archify/architecture-artc-complete-20261004-185559/dependency.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "repository": {
+      "url": "https://github.com/Neel-Kachhadia/ARTC",
+      "provider": "github",
+      "revision": "e883eb666b822cf8d48431dd29e30205979f6b1c"
+    },
+    "legend": {
+      "entries": {
+        "backend": {
+          "label": "Request / backend"
+        },
+        "security": {
+          "label": "Admission / safety"
+        },
+        "database": {
+          "label": "Control state"
+        },
+        "messagebus": {
+          "label": "Evidence"
+        },
+        "external": {
+          "label": "Client / lab"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "a1",
+      "type": "backend",
+      "label": "A1",
+      "sublabel": "Optional B call",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 263
+        }
+      ],
+      "pos": [
+        60,
+        100
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "backend",
+      "label": "A2",
+      "sublabel": "Optional B call",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 263
+        }
+      ],
+      "pos": [
+        400,
+        100
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "backend",
+      "label": "A3",
+      "sublabel": "Optional B call",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 263
+        }
+      ],
+      "pos": [
+        740,
+        100
+      ]
+    },
+    {
+      "id": "b",
+      "type": "backend",
+      "label": "Service B slow",
+      "sublabel": "All paths share the bottleneck",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 220
+        }
+      ],
+      "pos": [
+        740,
+        280
+      ]
+    },
+    {
+      "id": "control",
+      "type": "security",
+      "label": "Route containment",
+      "sublabel": "AIMD + deadline admission",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/control/phase2.cc",
+          "line": 607
+        }
+      ],
+      "pos": [
+        400,
+        280
+      ]
+    },
+    {
+      "id": "duplicates",
+      "type": "security",
+      "label": "Bound duplicates",
+      "sublabel": "Hedge suppression; retry tokens",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1203
+        }
+      ],
+      "pos": [
+        60,
+        280
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "a1-to-b",
+      "from": "a1",
+      "to": "b",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "a2-to-b",
+      "from": "a2",
+      "to": "b",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "a3-to-b",
+      "from": "a3",
+      "to": "b",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "b-to-control",
+      "from": "b",
+      "to": "control",
+      "label": "observed latency",
+      "variant": "default"
+    },
+    {
+      "id": "control-to-duplicates",
+      "from": "control",
+      "to": "duplicates",
+      "label": "",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Trace this diagram",
+      "items": [
+        "Click a component for frozen source references.",
+        "See the corresponding guide section for decisions, tests and evidence."
+      ]
+    }
+  ]
+}

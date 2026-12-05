@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Failure-to-retry decisions",
+    "subtitle": "Current implementation; conceptual topology",
+    "output": ".archify/architecture-artc-complete-20261004-185559/retry.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "repository": {
+      "url": "https://github.com/Neel-Kachhadia/ARTC",
+      "provider": "github",
+      "revision": "e883eb666b822cf8d48431dd29e30205979f6b1c"
+    },
+    "legend": {
+      "entries": {
+        "backend": {
+          "label": "Request / backend"
+        },
+        "security": {
+          "label": "Admission / safety"
+        },
+        "database": {
+          "label": "Control state"
+        },
+        "messagebus": {
+          "label": "Evidence"
+        },
+        "external": {
+          "label": "Client / lab"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "failure",
+      "type": "backend",
+      "label": "Failed attempt group",
+      "sublabel": "No active attempt remains",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1359
+        }
+      ],
+      "pos": [
+        60,
+        100
+      ]
+    },
+    {
+      "id": "classify",
+      "type": "security",
+      "label": "Classify status",
+      "sublabel": "Permanent failure wins group",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1371
+        }
+      ],
+      "pos": [
+        400,
+        100
+      ]
+    },
+    {
+      "id": "policy",
+      "type": "security",
+      "label": "Policy + attempt caps",
+      "sublabel": "Idempotent; retry enabled",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "include/artc/rpc/attempt_policy.h",
+          "line": 207
+        }
+      ],
+      "pos": [
+        740,
+        100
+      ]
+    },
+    {
+      "id": "backoff",
+      "type": "security",
+      "label": "Backoff + jitter",
+      "sublabel": "Capped exponential delay",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "include/artc/rpc/attempt_policy.h",
+          "line": 167
+        }
+      ],
+      "pos": [
+        740,
+        280
+      ]
+    },
+    {
+      "id": "target",
+      "type": "database",
+      "label": "Unused Healthy target",
+      "sublabel": "Explicit same-target fallback",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1445
+        }
+      ],
+      "pos": [
+        400,
+        280
+      ]
+    },
+    {
+      "id": "commit",
+      "type": "backend",
+      "label": "Recheck and commit",
+      "sublabel": "Deadline; stop; RetryBudget",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1574
+        }
+      ],
+      "pos": [
+        60,
+        280
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "failure-to-classify",
+      "from": "failure",
+      "to": "classify",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "classify-to-policy",
+      "from": "classify",
+      "to": "policy",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "policy-to-backoff",
+      "from": "policy",
+      "to": "backoff",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "backoff-to-target",
+      "from": "backoff",
+      "to": "target",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "target-to-commit",
+      "from": "target",
+      "to": "commit",
+      "label": "",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Trace this diagram",
+      "items": [
+        "Click a component for frozen source references.",
+        "See the corresponding guide section for decisions, tests and evidence."
+      ]
+    }
+  ]
+}

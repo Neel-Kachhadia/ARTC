@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "4a55d084-55ca-44fa-ba1b-280711ac5527",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/hedge.json",
+  "output": "/home/neel/Projects/ARTC-SWE/ARTC/.archify/architecture-artc-complete-20261004-185559/hedge.html",
+  "specification": {
+    "sha256": "a6d4c8559d4efdb81cf95c00fa8107517856b50c94f680bebddaccf57fae15a7",
+    "bytes": 3058
+  },
+  "artifact": {
+    "sha256": "47414496a494f0190194a22e9e812fcbcea12e3907724634de35331b118ec0e9",
+    "bytes": 751338
+  }
+}

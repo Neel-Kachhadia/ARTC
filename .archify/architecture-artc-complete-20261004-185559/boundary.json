@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Supported operating boundary",
+    "subtitle": "Current implementation; conceptual topology",
+    "output": ".archify/architecture-artc-complete-20261004-185559/boundary.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "repository": {
+      "url": "https://github.com/Neel-Kachhadia/ARTC",
+      "provider": "github",
+      "revision": "e883eb666b822cf8d48431dd29e30205979f6b1c"
+    },
+    "legend": {
+      "entries": {
+        "backend": {
+          "label": "Request / backend"
+        },
+        "security": {
+          "label": "Admission / safety"
+        },
+        "database": {
+          "label": "Control state"
+        },
+        "messagebus": {
+          "label": "Evidence"
+        },
+        "external": {
+          "label": "Client / lab"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Unary clients",
+      "sublabel": "Static endpoints",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "proto/traffic.proto",
+          "line": 27
+        }
+      ],
+      "pos": [
+        60,
+        100
+      ]
+    },
+    {
+      "id": "supported",
+      "type": "backend",
+      "label": "Single Linux process",
+      "sublabel": "C++23; in-memory control",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "CMakeLists.txt",
+          "line": 7
+        }
+      ],
+      "pos": [
+        400,
+        100
+      ]
+    },
+    {
+      "id": "policy",
+      "type": "security",
+      "label": "Explicit method policy",
+      "sublabel": "Bounded best-effort duplication",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "include/artc/rpc/attempt_policy.h",
+          "line": 29
+        }
+      ],
+      "pos": [
+        740,
+        100
+      ]
+    },
+    {
+      "id": "backends",
+      "type": "backend",
+      "label": "Static replica pool",
+      "sublabel": "Optional shared dependency",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "lab/compose.yaml",
+          "line": 76
+        }
+      ],
+      "pos": [
+        740,
+        280
+      ]
+    },
+    {
+      "id": "absent",
+      "type": "external",
+      "label": "NOT IMPLEMENTED",
+      "sublabel": "Streaming / discovery / fleet",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "docs/architecture/15_PRODUCTION_READINESS_REVIEW.md",
+          "line": 1
+        }
+      ],
+      "pos": [
+        400,
+        280
+      ]
+    },
+    {
+      "id": "telemetry",
+      "type": "messagebus",
+      "label": "Local evidence only",
+      "sublabel": "No OTel collector / mTLS policy",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "docs/architecture/07_OBSERVABILITY_AND_OPERATIONS.md",
+          "line": 1
+        }
+      ],
+      "pos": [
+        60,
+        280
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "client-to-supported",
+      "from": "client",
+      "to": "supported",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "supported-to-policy",
+      "from": "supported",
+      "to": "policy",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "policy-to-backends",
+      "from": "policy",
+      "to": "backends",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "supported-to-absent",
+      "from": "supported",
+      "to": "absent",
+      "label": "scope boundary",
+      "variant": "dashed"
+    },
+    {
+      "id": "supported-to-telemetry",
+      "from": "supported",
+      "to": "telemetry",
+      "label": "",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Trace this diagram",
+      "items": [
+        "Click a component for frozen source references.",
+        "See the corresponding guide section for decisions, tests and evidence."
+      ]
+    }
+  ]
+}

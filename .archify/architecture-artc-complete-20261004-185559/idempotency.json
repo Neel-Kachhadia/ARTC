@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Explicit method safety",
+    "subtitle": "Current implementation; conceptual topology",
+    "output": ".archify/architecture-artc-complete-20261004-185559/idempotency.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "repository": {
+      "url": "https://github.com/Neel-Kachhadia/ARTC",
+      "provider": "github",
+      "revision": "e883eb666b822cf8d48431dd29e30205979f6b1c"
+    },
+    "legend": {
+      "entries": {
+        "backend": {
+          "label": "Request / backend"
+        },
+        "security": {
+          "label": "Admission / safety"
+        },
+        "database": {
+          "label": "Control state"
+        },
+        "messagebus": {
+          "label": "Evidence"
+        },
+        "external": {
+          "label": "Client / lab"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "method",
+      "type": "backend",
+      "label": "Exact full RPC name",
+      "sublabel": "/artc.v1.Traffic/Execute",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "include/artc/rpc/attempt_policy.h",
+          "line": 199
+        }
+      ],
+      "pos": [
+        60,
+        100
+      ]
+    },
+    {
+      "id": "lookup",
+      "type": "security",
+      "label": "MethodPolicy lookup",
+      "sublabel": "No safety inferred from names",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "include/artc/rpc/attempt_policy.h",
+          "line": 199
+        }
+      ],
+      "pos": [
+        400,
+        100
+      ]
+    },
+    {
+      "id": "yes",
+      "type": "security",
+      "label": "Idempotent",
+      "sublabel": "Duplication may be enabled",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "include/artc/rpc/attempt_policy.h",
+          "line": 18
+        }
+      ],
+      "pos": [
+        740,
+        100
+      ]
+    },
+    {
+      "id": "no",
+      "type": "security",
+      "label": "Non-idempotent",
+      "sublabel": "One primary by default",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "include/artc/rpc/attempt_policy.h",
+          "line": 29
+        }
+      ],
+      "pos": [
+        740,
+        280
+      ]
+    },
+    {
+      "id": "unknown",
+      "type": "security",
+      "label": "Unknown method",
+      "sublabel": "Conservative default policy",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "include/artc/rpc/attempt_policy.h",
+          "line": 199
+        }
+      ],
+      "pos": [
+        400,
+        280
+      ]
+    },
+    {
+      "id": "bounds",
+      "type": "backend",
+      "label": "Other gates still apply",
+      "sublabel": "Budget; deadline; attempt caps",
+      "size": [
+        240,
+        82
+      ],
+      "sources": [
+        {
+          "path": "src/app/services.cc",
+          "line": 1574
+        }
+      ],
+      "pos": [
+        60,
+        280
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "method-to-lookup",
+      "from": "method",
+      "to": "lookup",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "lookup-to-yes",
+      "from": "lookup",
+      "to": "yes",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "lookup-to-no",
+      "from": "lookup",
+      "to": "no",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "lookup-to-unknown",
+      "from": "lookup",
+      "to": "unknown",
+      "label": "",
+      "variant": "default"
+    },
+    {
+      "id": "yes-to-bounds",
+      "from": "yes",
+      "to": "bounds",
+      "label": "",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Trace this diagram",
+      "items": [
+        "Click a component for frozen source references.",
+        "See the corresponding guide section for decisions, tests and evidence."
+      ]
+    }
+  ]
+}
